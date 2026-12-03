@@ -33,10 +33,14 @@ Esse processo tinha três problemas:
 flowchart LR
     A[Base extraída do SCTV<br/>.xlsx / .csv] --> B[Bronze<br/>arquivo original]
     B --> C[Prata<br/>limpeza e padronização]
-    C --> D[Ouro<br/>enriquecimento e classificação]
+    C --> D[Ouro<br/>classificação por regras]
     D --> E[Power BI<br/>9 páginas de análise]
-    D --> F[Modelo de ML<br/>segunda opinião e sugestões]
+    D --> F[Modelo de ML<br/>sugestões e divergências]
+    F --> G[Revisão humana<br/>ajustes_manuais.csv]
+    G -->|próxima execução| D
 ```
+
+O Power BI usa sempre a **categoria oficial**, definida pelas regras e pelos ajustes manuais. O modelo não altera nenhuma categoria sozinho: ele sugere e aponta divergências, e o que for confirmado na revisão entra na base na execução seguinte e chega ao relatório.
 
 | Camada | O que acontece |
 |---|---|
