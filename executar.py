@@ -63,7 +63,21 @@ def main() -> int:
     for a in avisos:
         dizer(f"  {a}")
     base = finalizar(base)
-    saidas = exportar(base, OURO)
+
+    # ---------------- MODELO (machine learning) ----------------
+    dizer("")
+    dizer("=== MODELO (machine learning) ===")
+    OURO.mkdir(parents=True, exist_ok=True)
+    sugestoes, extras = None, []
+    try:
+        from modelo import executar_modelo
+        linhas, sugestoes = executar_modelo(base, OURO)
+        for linha in linhas:
+            dizer(linha)
+        extras = [OURO / "modelo_previsoes.csv", OURO / "modelo_metricas.txt"]
+    except ImportError:
+        dizer("scikit-learn não instalado: rode  pip install -r requirements.txt  (o restante foi gerado normalmente)")
+    saidas = exportar(base, OURO, sugestoes) + extras
 
     # ---------------- RESUMO ----------------
     dizer("")
