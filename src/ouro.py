@@ -92,10 +92,21 @@ def dicionario() -> pd.DataFrame:
 # ---------------------------------------------------------------------------
 # 4) Exportação
 # ---------------------------------------------------------------------------
-def exportar(df: pd.DataFrame, pasta: Path) -> list[Path]:
+def exportar(df: pd.DataFrame, pasta: Path, sugestoes: pd.DataFrame | None = None) -> list[Path]:
     pasta.mkdir(parents=True, exist_ok=True)
     dic = dicionario()
-    rev = df[df["flag_revisar"] == "S"]
+    rev = df[df["flag_revisar"] == "S"].copy()
+    diverg = None
+    if sugestoes is not None:
+        # Sugestão do modelo para cada nota em revisão + a linha pronta para o ajustes_manuais.csv
+        s = sugestoes.loc[rev.index]
+        rev["sugestao_cod_categoria"] = s["cod_categoria_ml"]
+        rev["sugestao_categoria"] = s["categoria_ml"]
+        rev["sugestao_confianca"] = s["confianca_ml"]
+        rev["linha_para_ajustes_manuais"] = (rev["transacao"].astype(str) + ";" + rev["emp_faturamento"].astype(str)
+                                             + ";" + rev["sugestao_cod_categoria"] + ";sugestão do modelo")
+        diverg = sugestoes[sugestoes["situacao"] == "diverge_com_confianca"].rename(columns={
+            "cod_categoria": "cod_categoria_regra", "categoria": "categoria_regra"})
 
     # CSV para o Power BI (ponto e vírgula, decimal com vírgula, datas ISO)
     csv = pasta / "cancelamentos.csv"
@@ -110,6 +121,8 @@ def exportar(df: pd.DataFrame, pasta: Path) -> list[Path]:
         df.to_excel(w, sheet_name="base", index=False)
         dic.to_excel(w, sheet_name="dicionario", index=False)
         rev.to_excel(w, sheet_name="para_revisar", index=False)
+        if diverg is not None:
+            diverg.drop(columns="situacao").to_excel(w, sheet_name="divergencias_modelo", index=False)
     _formatar_excel(xlsx)
     return [csv, xlsx, pasta / "dicionario_categorias.csv", pasta / "para_revisar.csv"]
 
@@ -120,6 +133,7 @@ def _formatar_excel(caminho: Path) -> None:
     cab = Font(name="Arial", size=10, bold=True, color="FFFFFF")
     azul, azul_claro = PatternFill("solid", fgColor="1F3864"), PatternFill("solid", fgColor="2E75B6")
     larguras = {"obs_cancelamento": 50, "motivo_resumido": 50, "categoria": 42, "categoria_antiga": 40,
+                "sugestao_categoria": 42, "categoria_ml": 42, "categoria_regra": 42, "linha_para_ajustes_manuais": 42,
                 "desc_cancelamento": 28, "definicao": 80}
     for ws in wb.worksheets:
         nomes = [c.value for c in ws[1]]
@@ -130,7 +144,8 @@ def _formatar_excel(caminho: Path) -> None:
             h = ws.cell(1, i)
             h.font, h.fill = cab, (azul_claro if i - 1 >= gerada and ws.title != "dicionario" else azul)
             h.alignment = Alignment(vertical="center")
-            fmt = "DD/MM/YYYY" if str(nome).startswith("data_") else ('"R$" #,##0.00' if nome == "vlr_liquido" else None)
+            fmt = ("DD/MM/YYYY" if str(nome).startswith("data_") else '"R$" #,##0.00' if nome == "vlr_liquido"
+                   else "0%" if "confianca" in str(nome) else None)
             for (cel,) in ws.iter_rows(min_row=2, min_col=i, max_col=i):
                 cel.font = fonte
                 if fmt:

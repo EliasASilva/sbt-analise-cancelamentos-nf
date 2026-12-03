@@ -1,9 +1,10 @@
 # Análise de cancelamentos de notas fiscais · SBT
 
-Pipeline de dados em Python que limpa, consolida e **classifica automaticamente os motivos de cancelamento** de notas fiscais. O resultado alimenta um relatório em **Power BI** com o impacto em imposto e a penalidade prevista pela reforma tributária.
+Pipeline de dados em Python que limpa, consolida e **classifica automaticamente os motivos de cancelamento** de notas fiscais, com regras de negócio e um **modelo de machine learning** de classificação de texto. O resultado alimenta um relatório em **Power BI** com o impacto em imposto e a penalidade prevista pela reforma tributária.
 
 ![Python](https://img.shields.io/badge/Python-3.11+-3776AB?logo=python&logoColor=white)
 ![pandas](https://img.shields.io/badge/pandas-2.x-150458?logo=pandas&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-1.x-F7931E?logo=scikitlearn&logoColor=white)
 ![Power BI](https://img.shields.io/badge/Power%20BI-PBIP-F2C811?logo=powerbi&logoColor=black)
 
 > **Dados anonimizados.** Este repositório é uma cópia do projeto em produção, preparada para portfólio:
@@ -34,6 +35,7 @@ flowchart LR
     B --> C[Prata<br/>limpeza e padronização]
     C --> D[Ouro<br/>enriquecimento e classificação]
     D --> E[Power BI<br/>9 páginas de análise]
+    D --> F[Modelo de ML<br/>segunda opinião e sugestões]
 ```
 
 | Camada | O que acontece |
@@ -65,6 +67,37 @@ O classificador (`src/classificador.py`) aplica, nesta ordem:
 4. **Ajustes manuais** (`revisao/ajustes_manuais.csv`): correção pontual de uma nota, sem alterar o código.
 
 Motivos genéricos demais para classificar recebem o código `REV` e aparecem em `dados/ouro/para_revisar.csv`.
+
+## Modelo de machine learning
+
+As regras definem a categoria oficial. O modelo funciona como **segunda opinião**: aprende com as notas já classificadas e prevê a categoria só a partir do texto.
+
+| Etapa | Como é feito |
+|---|---|
+| Entrada | Motivo resumido, produto (natureza) e área responsável |
+| Representação | TF-IDF de palavras (1 e 2 palavras) e de trechos de 3 a 5 letras, que toleram erros de digitação e abreviações |
+| Classificador | Regressão logística com pesos balanceados entre as categorias |
+| Regras de negócio | As previsões respeitam as mesmas restrições das regras: responsabilidade do Faturamento nunca é Falha de Ibope; produto que não é veiculação nunca é Falha de Ibope nem Veiculação não realizada |
+| Validação | Validação cruzada em 5 partes, **agrupada por texto**: motivos idênticos ficam sempre na mesma parte, então o modelo é testado só em textos que nunca viu |
+
+**Resultados na validação** (`dados/ouro/modelo_metricas.txt`):
+
+| Métrica | Valor |
+|---|---|
+| Acerto em textos nunca vistos | 74,5% |
+| F1 médio por categoria | 64,5% |
+| Referência: chutar sempre a categoria mais comum | 10,1% |
+| Acerto quando a confiança é de 60% ou mais (43% das notas) | **94,4%** |
+
+**Como o resultado é usado** (`dados/ouro/modelo_previsoes.csv`):
+- **Notas em Revisar:** o modelo sugere uma categoria, com o grau de confiança, direto no `para_revisar.csv` e na planilha de consulta. Cada sugestão já vem com a linha pronta para `revisao/ajustes_manuais.csv`: a pessoa confere e, se concordar, cola a linha. A decisão final continua sendo humana.
+- **Divergências com confiança alta:** notas em que o modelo discorda das regras com segurança. São as primeiras a conferir, porque indicam uma regra que errou ou um texto ambíguo.
+- **Confiança como critério:** acima de 60%, o modelo acerta 94% das vezes. Abaixo disso, a decisão fica com a revisão manual.
+
+**Limitações:**
+- **Rótulos vindos das regras:** as respostas usadas no treino vêm das regras e dos ajustes manuais. O acerto mede o quanto o modelo reproduz essa classificação, e não se ela está correta. O próximo passo é rotular manualmente uma amostra para medir a qualidade de verdade.
+- **Categorias com um único texto repetido:** o modelo não consegue aprendê-las na validação agrupada, e elas aparecem com acerto zero no relatório por categoria.
+- **Base pequena:** 1.250 notas para 31 categorias. O desempenho tende a melhorar a cada mês, conforme a base cresce.
 
 ## Principais resultados
 
@@ -106,7 +139,7 @@ pip install -r requirements.txt
 python executar.py              # ou dois cliques em executar.bat
 ```
 
-O resumo da execução aparece na tela e também fica salvo em `dados/ouro/log_execucao.txt`: notas por mês, duplicadas removidas e notas para revisão.
+O resumo da execução aparece na tela e também fica salvo em `dados/ouro/log_execucao.txt`: notas por mês, duplicadas removidas, notas para revisão e o desempenho do modelo.
 
 **Para abrir o relatório:**
 1. Abra `powerbi/Cancelamentos.pbip`.
@@ -122,14 +155,15 @@ O resumo da execução aparece na tela e também fica salvo em `dados/ouro/log_e
 │   ├── config.py                  # caminhos, colunas e ordem final
 │   ├── prata.py                   # limpeza e padronização
 │   ├── ouro.py                    # enriquecimento, classificação e exportação
-│   └── classificador.py           # taxonomia e regras
+│   ├── classificador.py           # taxonomia e regras
+│   └── modelo.py                  # modelo de machine learning (scikit-learn)
 ├── revisao/
 │   ├── regras_locais.csv          # regras de casos específicos
 │   └── ajustes_manuais.csv        # correções pontuais por nota
 ├── dados/
 │   ├── bronze/                    # arquivo original
 │   ├── prata/                     # arquivo limpo
-│   └── ouro/                      # base final, dicionário e notas para revisar
+│   └── ouro/                      # base final, dicionário, notas para revisar e saídas do modelo
 └── powerbi/                       # relatório no formato PBIP (modelo TMDL + relatório PBIR)
 ```
 
@@ -147,12 +181,14 @@ O resumo da execução aparece na tela e também fica salvo em `dados/ouro/log_e
 
 ## Próximos passos
 
-- Treinar um modelo de **classificação de texto** (machine learning) com a base já rotulada pelas regras, para comparar com a abordagem atual e ampliar a cobertura de casos novos.
+- Rotular manualmente uma amostra de notas para medir a qualidade real das regras e do modelo.
+- Testar representações de texto mais ricas (embeddings) quando a base estiver maior.
+- Levar as sugestões do modelo para uma página do relatório em Power BI.
 - Gerar alertas automáticos quando uma categoria crescer acima da média dos meses anteriores.
 
 ## Tecnologias
 
-Python · pandas · openpyxl · Power BI (DAX, Power Query, PBIP/TMDL) · arquitetura medalhão
+Python · pandas · scikit-learn · openpyxl · Power BI (DAX, Power Query, PBIP/TMDL) · arquitetura medalhão
 
 ---
 
