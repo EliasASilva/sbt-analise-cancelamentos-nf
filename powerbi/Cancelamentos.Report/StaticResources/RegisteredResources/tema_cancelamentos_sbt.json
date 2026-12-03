@@ -1,0 +1,400 @@
+{
+  "name": "Cancelamentos SBT - Brand Book 2026",
+  "dataColors": [
+    "#006EFF",
+    "#8CD2FF",
+    "#9800FF",
+    "#E71984",
+    "#EC6726",
+    "#00D78C",
+    "#FF2D46",
+    "#F5EB1E",
+    "#373737",
+    "#BEBEBE"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#373737",
+  "tableAccent": "#006EFF",
+  "good": "#00D78C",
+  "neutral": "#EC6726",
+  "bad": "#FF2D46",
+  "maximum": "#006EFF",
+  "center": "#8CD2FF",
+  "minimum": "#F2F8FF",
+  "textClasses": {
+    "callout": {
+      "fontSize": 24,
+      "fontFace": "'Kumbh Sans', Calibri, sans-serif",
+      "color": "#006EFF"
+    },
+    "title": {
+      "fontSize": 12,
+      "fontFace": "'Kumbh Sans', Calibri, sans-serif",
+      "color": "#373737"
+    },
+    "header": {
+      "fontSize": 10,
+      "fontFace": "'Kumbh Sans', Calibri, sans-serif",
+      "color": "#373737"
+    },
+    "label": {
+      "fontSize": 9,
+      "fontFace": "'Kumbh Sans', Calibri, sans-serif",
+      "color": "#7D7D7D"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": false
+          }
+        ],
+        "border": [
+          {
+            "show": false
+          }
+        ],
+        "dropShadow": [
+          {
+            "show": false
+          }
+        ],
+        "title": [
+          {
+            "show": true,
+            "fontColor": {
+              "solid": {
+                "color": "#373737"
+              }
+            },
+            "fontSize": 13,
+            "fontFamily": "'Kumbh Sans', Calibri, sans-serif",
+            "bold": true,
+            "alignment": "left"
+          }
+        ],
+        "visualHeader": [
+          {
+            "show": false
+          }
+        ],
+        "subTitle": [
+          {
+            "show": false,
+            "fontColor": {
+              "solid": {
+                "color": "#7D7D7D"
+              }
+            },
+            "fontSize": 9,
+            "fontFamily": "'Kumbh Sans', Calibri, sans-serif"
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "transparency": 0
+          }
+        ],
+        "outspace": [
+          {
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "pivotTable": {
+      "*": {
+        "columnHeaders": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#006EFF"
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "fontFamily": "'Kumbh Sans', Calibri, sans-serif",
+            "fontSize": 10,
+            "bold": true
+          }
+        ],
+        "rowHeaders": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#373737"
+              }
+            },
+            "fontFamily": "'Kumbh Sans', Calibri, sans-serif",
+            "fontSize": 10
+          }
+        ],
+        "values": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#373737"
+              }
+            },
+            "backColorPrimary": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "backColorSecondary": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "fontFamily": "'Kumbh Sans', Calibri, sans-serif",
+            "fontSize": 10
+          }
+        ],
+        "total": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#006EFF"
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": "#F2F2F2"
+              }
+            },
+            "fontFamily": "'Kumbh Sans', Calibri, sans-serif",
+            "bold": true
+          }
+        ],
+        "grid": [
+          {
+            "outlineColor": {
+              "solid": {
+                "color": "#E2E2E2"
+              }
+            },
+            "gridHorizontal": true,
+            "gridHorizontalColor": {
+              "solid": {
+                "color": "#EDEDED"
+              }
+            },
+            "gridVertical": false
+          }
+        ]
+      }
+    },
+    "tableEx": {
+      "*": {
+        "columnHeaders": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#006EFF"
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "fontFamily": "'Kumbh Sans', Calibri, sans-serif",
+            "fontSize": 10,
+            "bold": true
+          }
+        ],
+        "values": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#373737"
+              }
+            },
+            "backColorPrimary": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "backColorSecondary": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "fontFamily": "'Kumbh Sans', Calibri, sans-serif",
+            "fontSize": 10
+          }
+        ],
+        "total": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#006EFF"
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": "#F2F2F2"
+              }
+            },
+            "fontFamily": "'Kumbh Sans', Calibri, sans-serif",
+            "bold": true
+          }
+        ],
+        "grid": [
+          {
+            "outlineColor": {
+              "solid": {
+                "color": "#E2E2E2"
+              }
+            },
+            "gridHorizontal": true,
+            "gridHorizontalColor": {
+              "solid": {
+                "color": "#EDEDED"
+              }
+            },
+            "gridVertical": false
+          }
+        ]
+      }
+    },
+    "slicer": {
+      "*": {
+        "header": [
+          {
+            "show": true,
+            "fontColor": {
+              "solid": {
+                "color": "#373737"
+              }
+            },
+            "fontFamily": "'Kumbh Sans', Calibri, sans-serif",
+            "textSize": 10,
+            "bold": true,
+            "outline": "None"
+          }
+        ],
+        "items": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#373737"
+              }
+            },
+            "fontFamily": "'Kumbh Sans', Calibri, sans-serif",
+            "fontSize": 10
+          }
+        ],
+        "title": [
+          {
+            "show": false
+          }
+        ]
+      }
+    },
+    "card": {
+      "*": {
+        "categoryLabels": [
+          {
+            "show": false
+          }
+        ],
+        "labels": [
+          {
+            "color": {
+              "solid": {
+                "color": "#006EFF"
+              }
+            },
+            "fontFamily": "'Kumbh Sans', Calibri, sans-serif",
+            "fontSize": 24
+          }
+        ],
+        "title": [
+          {
+            "show": true,
+            "fontColor": {
+              "solid": {
+                "color": "#7D7D7D"
+              }
+            },
+            "fontSize": 10,
+            "fontFamily": "'Kumbh Sans', Calibri, sans-serif",
+            "bold": false
+          }
+        ]
+      }
+    },
+    "cardVisual": {
+      "*": {
+        "title": [
+          {
+            "show": true,
+            "fontColor": {
+              "solid": {
+                "color": "#7D7D7D"
+              }
+            },
+            "fontSize": 10,
+            "fontFamily": "'Kumbh Sans', Calibri, sans-serif",
+            "bold": false
+          }
+        ],
+        "label": [
+          {
+            "show": false
+          }
+        ]
+      }
+    },
+    "lineChart": {
+      "*": {
+        "lineStyles": [
+          {
+            "strokeWidth": 2
+          }
+        ]
+      }
+    },
+    "textbox": {
+      "*": {
+        "title": [
+          {
+            "show": false
+          }
+        ]
+      }
+    },
+    "actionButton": {
+      "*": {
+        "title": [
+          {
+            "show": false
+          }
+        ]
+      }
+    },
+    "image": {
+      "*": {
+        "title": [
+          {
+            "show": false
+          }
+        ]
+      }
+    }
+  }
+}

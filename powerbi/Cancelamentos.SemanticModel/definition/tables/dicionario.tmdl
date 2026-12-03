@@ -1,0 +1,56 @@
+table dicionario
+	lineageTag: e5f4f165-fed3-449f-9397-338b7141499b
+
+	column cod_categoria
+		dataType: string
+		lineageTag: 2326b924-ecea-443f-b316-35819b9fb440
+		summarizeBy: none
+		sourceColumn: cod_categoria
+
+		annotation SummarizationSetBy = Automatic
+
+	column macro_categoria
+		dataType: string
+		lineageTag: 13c35268-3187-4720-83ec-5c8213cf5c23
+		summarizeBy: none
+		sourceColumn: macro_categoria
+
+		annotation SummarizationSetBy = Automatic
+
+	column categoria
+		dataType: string
+		lineageTag: a10f8101-a761-4a9a-bb69-3de4c2d6727c
+		summarizeBy: none
+		sourceColumn: categoria
+
+		annotation SummarizationSetBy = Automatic
+
+	column definicao
+		dataType: string
+		lineageTag: fba5e614-a47b-46c2-8c17-c9e1b45c87b1
+		summarizeBy: none
+		sourceColumn: definicao
+
+		annotation SummarizationSetBy = Automatic
+
+	column categoria_curta
+		dataType: string
+		lineageTag: c07b905b-0b8a-409f-bb81-7349545a792e
+		summarizeBy: none
+		sourceColumn: categoria_curta
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dicionario = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(ArquivosOuro{[Name = "dicionario_categorias.csv"]}[Content], [Delimiter = ";", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabecalhos = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(Cabecalhos, {{"cod_categoria", type text}, {"macro_categoria", type text}, {"categoria", type text}, {"definicao", type text}}),
+				    Curtos = [#"VAL-1" = "Condição comercial não ajustada", #"VAL-2" = "Valor incorreto enviado", #"VAL-3" = "Centavos ou arredondamento", #"VAL-4" = "Agenciamento incorreto", #"VAL-5" = "Não faturar / deduzir da VL", #"IBP-1" = "Falha de Ibope", #"EXI-1" = "Veiculação diferente", #"EXI-2" = "Veiculação não realizada", #"DAD-1" = "Cliente ou CNPJ incorreto", #"DAD-2" = "Agência incorreta", #"DAD-3" = "Empresa de faturamento incorreta", #"DAD-4" = "Dados cadastrais incorretos", #"DAD-5" = "Natureza de serviço incorreta", #"DAD-6" = "Faltou informação na nota", #"DAD-7" = "Descrição incorreta na nota", #"DAD-8" = "Informação ou emissão incorreta", #"SIS-1" = "Imposto ou retenção incorreto", #"SIS-2" = "Erro ou instabilidade do sistema", #"SIS-3" = "Erro da prefeitura", #"SIS-4" = "Sistema faturou negociação indevida", #"SIS-5" = "Cancelamento interno prefeitura", #"NEG-1" = "Negociação errada", #"PRA-1" = "Emitida sem liberação", #"PRA-2" = "Alteração de fluxo", #"PRA-3" = "Antecipação não aceita", #"QTD-1" = "Agrupar ou desmembrar notas", #"DUP-1" = "Duplicidade", #"DEC-1" = "Campanha cancelada", #"DEC-2" = "Solicitação superior", #"DEC-3" = "Nota enviada incorretamente", #"REV" = "Revisar"],
+				    Curta = Table.AddColumn(Tipos, "categoria_curta", each Record.FieldOrDefault(Curtos, [cod_categoria], [categoria]), type text)
+				in
+				    Curta
+
+	annotation PBI_ResultType = Table

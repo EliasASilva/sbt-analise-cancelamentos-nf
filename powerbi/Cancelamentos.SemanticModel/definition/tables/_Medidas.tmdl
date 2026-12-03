@@ -1,0 +1,179 @@
+table _Medidas
+	lineageTag: f5283ec3-2db6-4595-803e-216c8594e003
+
+	measure 'Qtd Notas' = COUNTROWS ( cancelamentos )
+		formatString: #,##0
+		displayFolder: 1. Base
+		lineageTag: 04999bf8-53fc-43ac-a230-f7fb2c32f6b8
+
+	measure 'Valor Cancelado' = SUM ( cancelamentos[vlr_liquido] )
+		formatString: \R\$ #,##0.00
+		displayFolder: 1. Base
+		lineageTag: 15de44d0-23c3-426a-af37-447f947b7b04
+
+	measure '% Part Valor' = DIVIDE ( [Valor Cancelado], CALCULATE ( [Valor Cancelado], ALLSELECTED () ) )
+		formatString: 0.0%
+		displayFolder: 1. Base
+		lineageTag: dc302f50-05d5-4c35-9405-c60e12679e3a
+
+	measure '% Part Qtd' = DIVIDE ( [Qtd Notas], CALCULATE ( [Qtd Notas], ALLSELECTED () ) )
+		formatString: 0.0%
+		displayFolder: 1. Base
+		lineageTag: 0ee79792-e56d-4f31-b461-b4f2cb3c554b
+
+	measure 'Ticket Medio' = DIVIDE ( [Valor Cancelado], [Qtd Notas] )
+		formatString: \R\$ #,##0.00
+		displayFolder: 1. Base
+		lineageTag: f33953c8-af95-4453-a465-c0cadac8630f
+
+	measure 'Media Mensal Notas' = AVERAGEX ( VALUES ( Calendario[AnoMes] ), [Qtd Notas] )
+		formatString: #,##0.0
+		displayFolder: 1. Base
+		lineageTag: a29aedea-cf49-4487-831f-4f8420b39ad4
+
+	measure 'Media Mensal Valor' = AVERAGEX ( VALUES ( Calendario[AnoMes] ), [Valor Cancelado] )
+		formatString: \R\$ #,##0.00
+		displayFolder: 1. Base
+		lineageTag: 28da192c-0e43-4498-a8da-6c060f6c8336
+
+	measure 'Imposto Estimado' = [Valor Cancelado] * SELECTEDVALUE ( 'Aliquota Imposto'[Aliquota Imposto], 0.28 )
+		formatString: \R\$ #,##0.00
+		displayFolder: 2. Imposto e penalidade
+		lineageTag: 2b78467f-2462-4241-a7a7-8bcf03b83e81
+
+	measure 'Penalidade 66%' = [Imposto Estimado] * 0.66
+		formatString: \R\$ #,##0.00
+		displayFolder: 2. Imposto e penalidade
+		lineageTag: b0335568-6c34-4285-bda2-1b0ebebbf46b
+
+	measure 'Penalidade 33%' = [Imposto Estimado] * 0.33
+		formatString: \R\$ #,##0.00
+		displayFolder: 2. Imposto e penalidade
+		lineageTag: a3a69ccd-306e-417f-b608-48e836752ac4
+
+	measure 'Valor Reemitido' = CALCULATE ( [Valor Cancelado], cancelamentos[reemissao] = "S" )
+		formatString: \R\$ #,##0.00
+		displayFolder: 3. Prazo e reemissão
+		lineageTag: 34624ffb-18d1-4153-a92d-c934cb64c9e8
+
+	measure 'Valor Sem Reemissao' = CALCULATE ( [Valor Cancelado], cancelamentos[reemissao] = "N" )
+		formatString: \R\$ #,##0.00
+		displayFolder: 3. Prazo e reemissão
+		lineageTag: b74eec81-e3a1-4aa1-a36d-18df07c9e02a
+
+	measure '% Sem Reemissao' = DIVIDE ( [Valor Sem Reemissao], [Valor Cancelado] )
+		formatString: 0.0%
+		displayFolder: 3. Prazo e reemissão
+		lineageTag: 7e9a5860-0fb5-4191-9012-cba2949e718b
+
+	measure 'Prazo Medio Dias' = AVERAGE ( cancelamentos[dias_ate_cancelamento] )
+		formatString: #,##0.0
+		displayFolder: 3. Prazo e reemissão
+		lineageTag: c35aede5-c776-401d-815f-7e985a4caa13
+
+	measure 'Prazo Mediano Dias' = MEDIAN ( cancelamentos[dias_ate_cancelamento] )
+		formatString: #,##0
+		displayFolder: 3. Prazo e reemissão
+		lineageTag: e7c0305f-50cb-4160-8444-f7033150646e
+
+	measure '% Cancelado Outro Mes' = DIVIDE ( CALCULATE ( [Qtd Notas], cancelamentos[flag_mes_diferente] = "S" ), [Qtd Notas] )
+		formatString: 0.0%
+		displayFolder: 3. Prazo e reemissão
+		lineageTag: d1fe584b-695c-496b-83d3-a4ca46cfdbde
+
+	measure 'Valor Mes Anterior' = CALCULATE ( [Valor Cancelado], DATEADD ( Calendario[Data], -1, MONTH ) )
+		formatString: \R\$ #,##0.00
+		displayFolder: 4. Tendência
+		lineageTag: 36870a2c-76b3-445e-877c-4d643c976a6b
+
+	measure 'Variacao vs Mes Anterior' = DIVIDE ( [Valor Cancelado] - [Valor Mes Anterior], [Valor Mes Anterior] )
+		formatString: 0.0%
+		displayFolder: 4. Tendência
+		lineageTag: d9e1f8bd-ccae-4027-a407-230f9c81be59
+
+	measure '% Acumulado Categoria' =
+			VAR ValorAtual = [Valor Cancelado]
+			VAR Total = CALCULATE ( [Valor Cancelado], ALLSELECTED ( dicionario[categoria] ) )
+			VAR Acumulado =
+			    SUMX (
+			        FILTER ( ALLSELECTED ( dicionario[categoria] ), [Valor Cancelado] >= ValorAtual ),
+			        [Valor Cancelado]
+			    )
+			RETURN
+			    IF ( NOT ISBLANK ( ValorAtual ), DIVIDE ( Acumulado, Total ) )
+		formatString: 0.0%
+		displayFolder: 5. Onde atacar
+		lineageTag: 07526fd0-dab0-4c73-a6cd-af6777a061aa
+
+	measure 'Valor Top 10 Categorias' =
+			VAR Top10 =
+			    TOPN ( 10, ALLSELECTED ( dicionario[categoria_curta] ), [Valor Cancelado], DESC )
+			RETURN
+			    CALCULATE ( [Valor Cancelado], KEEPFILTERS ( Top10 ) )
+		formatString: \R\$ #,##0.00
+		displayFolder: 5. Onde atacar
+		lineageTag: 1c99cb37-59db-47fa-b4af-afabb5c8582a
+
+	measure '% Acumulado Top 10' =
+			VAR ValorAtual = [Valor Cancelado]
+			VAR Total = CALCULATE ( [Valor Cancelado], ALLSELECTED ( dicionario[categoria_curta] ) )
+			VAR Acumulado =
+			    SUMX (
+			        FILTER ( ALLSELECTED ( dicionario[categoria_curta] ), [Valor Cancelado] >= ValorAtual ),
+			        [Valor Cancelado]
+			    )
+			RETURN
+			    IF ( NOT ISBLANK ( [Valor Top 10 Categorias] ), DIVIDE ( Acumulado, Total ) )
+		formatString: 0.0%
+		displayFolder: 5. Onde atacar
+		lineageTag: c5a95115-774b-485e-85d8-45f4aa125a34
+
+	measure 'Valor Milhoes' = DIVIDE ( [Valor Cancelado], 1000000 )
+		formatString: #,##0.00
+		displayFolder: 5. Onde atacar
+		lineageTag: f18d3f38-bcc8-4e31-b06e-8cb36ffbaf42
+
+	measure 'Qtd Revisar' = CALCULATE ( [Qtd Notas], cancelamentos[flag_revisar] = "S" )
+		formatString: #,##0
+		displayFolder: 5. Onde atacar
+		lineageTag: cb5147ba-ffbd-45db-bc12-4442491ddfd7
+
+	measure 'Qtd Clientes' = DISTINCTCOUNT ( cancelamentos[cod_cliente] )
+		formatString: #,##0
+		displayFolder: 6. Clientes
+		lineageTag: 19894b3f-e5eb-4fd0-ab06-2fe8ada25967
+
+	measure 'Valor Top 10 Clientes' =
+			VAR Top10 =
+			    TOPN ( 10, ALLSELECTED ( cancelamentos[cod_cliente] ), [Valor Cancelado], DESC )
+			RETURN
+			    CALCULATE ( [Valor Cancelado], KEEPFILTERS ( Top10 ) )
+		formatString: \R\$ #,##0.00
+		displayFolder: 6. Clientes
+		lineageTag: 4531c6b9-bef5-4fc0-a7b3-5716f4c0d374
+
+	measure '% Part Top 10' = DIVIDE ( [Valor Top 10 Clientes], CALCULATE ( [Valor Cancelado], ALLSELECTED ( cancelamentos[cod_cliente] ) ) )
+		formatString: 0.0%
+		displayFolder: 6. Clientes
+		lineageTag: 88c9ba52-174c-4240-8ec9-d857e82eb103
+
+	measure 'Notas Top 10' = IF ( NOT ISBLANK ( [Valor Top 10 Clientes] ), [Qtd Notas] )
+		formatString: #,##0
+		displayFolder: 6. Clientes
+		lineageTag: bb8ba2be-5813-418d-a9b3-be74099e23ae
+
+	column Coluna
+		dataType: int64
+		isNameInferred
+		isHidden
+		formatString: 0
+		lineageTag: 28a4cb0c-af5e-491f-ab84-56b433465161
+		summarizeBy: none
+		isDataTypeInferred
+		sourceColumn: [Coluna]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Medidas = calculated
+		mode: import
+		source = ROW ( "Coluna", 0 )

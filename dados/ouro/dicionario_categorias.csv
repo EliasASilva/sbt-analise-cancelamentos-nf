@@ -1,0 +1,32 @@
+﻿cod_categoria;macro_categoria;categoria;definicao
+VAL-1;Valor;Condição comercial alterada e não ajustada a tempo;Desconto, tabela, C/S, compensação ou revaloração mudou e o sistema não foi ajustado antes da emissão.
+VAL-2;Valor;Valor incorreto enviado ou lançado;O valor enviado ao faturamento (planilha, PI, contrato, negociação, cachê) já estava errado.
+VAL-3;Valor;Divergência de centavos/arredondamento;Diferença mínima que o cliente não aceita.
+VAL-4;Valor;Agenciamento apurado incorretamente;Erro no cálculo ou na cobrança de agenciamento.
+VAL-5;Valor;Não faturar - cobrança indevida ou deduzida da VL;Não deveria ter sido faturado: será deduzido da venda líquida do executivo, cachê indevido, repasse, custo inexistente.
+IBP-1;Falha de Ibope;Falha de Ibope;"Só quando o motivo diz falha de Ibope. Nunca com responsabilidade do Faturamento. Só para produtos de veiculação; geração, agenciamento, cachê, licenciamento e ANTCFA vão para o recálculo do produto."
+EXI-1;Exibição;Veiculação diferente do vendido;Foi ao ar, mas errado: material, produto ou programa diferente do vendido.
+EXI-2;Exibição;Veiculação não realizada (sem falha de Ibope);Não foi ao ar ou foi abatido (falhas de checking/CKIC, falhas regionais, praça, falta de espaço, ação não feita), mas o motivo não cita falha de Ibope.
+DAD-1;Dados da nota;Cliente/CNPJ incorreto;Nota emitida para o cliente ou CNPJ errado, ou troca do pagador.
+DAD-2;Dados da nota;Agência incorreta ou cliente x agência invertidos;Agência errada, emitida contra a agência, aos cuidados errado.
+DAD-3;Dados da nota;Empresa de faturamento/vendas incorreta;Emitida pela empresa SBT errada (ex.: 053 x 054) ou negociação na empresa de vendas errada.
+DAD-4;Dados da nota;Dados cadastrais incorretos;Endereço, inscrição municipal ou outro dado de cadastro desatualizado.
+DAD-5;Dados da nota;Natureza de serviço incorreta;Emitida com a natureza de serviço (produto) errada, o que afeta imposto e núcleo de venda.
+DAD-6;Dados da nota;Faltou informação na nota;Faltou PI, PP, OC, período, campanha, CNPJ da agência etc. na descrição.
+DAD-7;Dados da nota;Informação/descrição incorreta na nota;Descrição, período, número de PI/PC ou boletim errados na nota.
+DAD-8;Dados da nota;Informação ou emissão incorreta (sem detalhe);O motivo só diz que a informação enviada (ou não enviada) ou a emissão estava errada, sem dizer o quê. A área responsável indica quem errou.
+SIS-1;Sistema e fiscal;Imposto/retenção incorreto;Retenção ou alíquota de INSS, ISS, IR/IRRF errada ou ausente (inclui notas de teste de retenção).
+SIS-2;Sistema e fiscal;Erro ou instabilidade do sistema;Caracteres, campos não preenchidos, razão social cortada, integração SCTV/Oracle, sistema instável.
+SIS-3;Sistema e fiscal;Erro da prefeitura/portal ou numeração;Rejeição da prefeitura/SEFAZ, portal fora, quebra de sequência numérica.
+SIS-4;Sistema e fiscal;Sistema faturou negociação que não deveria;Negociação mãe/filha, modelo 21, consumo de saldo não reconhecido pelo sistema.
+SIS-5;Sistema e fiscal;Cancelamento interno - processo administrativo prefeitura;Cancelamento interno por falta de documentação para processo administrativo na prefeitura.
+NEG-1;Negociação;PI/contrato em negociação errada;"PI/mapa na negociação errada ou com modelo errado (APX, pacote, saldo, bonificação, modelo 21/62); exige transferência."
+PRA-1;Prazo e fluxo;Emitida sem liberação/autorização interna;Faturado antes da liberação do suporte/comercial, sem OS, ou contra aviso de não faturar.
+PRA-2;Prazo e fluxo;Alteração no fluxo de emissão/vencimento;Data de corte, janela, competência, vencimento ou documentação exigida pelo cliente.
+PRA-3;Prazo e fluxo;Antecipação de faturamento não aceita;Faturamento antecipado (financeiro, comercial ou cliente) que depois precisou ser desfeito.
+QTD-1;Quantidade de notas;Agrupar/desmembrar notas;Cliente exige outra divisão: uma nota por PI/AP/CNPJ, rateio, ou uma nota única.
+DUP-1;Duplicidade;Duplicidade;A mesma cobrança foi enviada ou emitida duas vezes.
+DEC-1;Decisão/Outros;Campanha/projeto cancelado;Cliente desistiu, programa cancelado ou mídia retirada.
+DEC-2;Decisão/Outros;Solicitação superior/decisão interna;Cancelamento por decisão da gerência/diretoria ou regra interna.
+DEC-3;Decisão/Outros;Nota enviada/recebida incorretamente;Nota foi para o e-mail errado ou o destinatário diz não ter recebido.
+REV;Revisar;Motivo insuficiente para classificar;Texto genérico demais. Revisar manualmente.

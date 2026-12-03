@@ -1,0 +1,84 @@
+﻿trecho;cod_categoria
+intermediario;SIS-2
+nota de cache do cliente foi faturada com o valor errado;VAL-2
+referente aos valores de cache emitida fora da data de corte;PRA-2
+liberamos o cache fora do prazo;PRA-2
+sctv. no entanto, tambem foi enviada uma planilha;DUP-1
+recebemos um cs apos a data de faturamento do agenciamento;VAL-1
+na planilha de agenciamento;DAD-1
+exibicoes nao foram realizadas;IBP-1
+retirar tudo que tinha de midia;DEC-1
+o cliente nao cumpriu com o contrato e o programa foi cancelado;DEC-1
+termo de antecipacao;PRA-2
+dois documentos para o mesmo processo;DUP-1
+antecipacao do faturamento por demandas bancarias;DAD-1
+nao aceita um unico boleto;QTD-1
+carta acordo e o pagamento sera antecipado;NEG-1
+projeto foi aberto como pagamento normal;NEG-1
+devia ser negociacao antecipada desvinculada;NEG-1
+como e antecipado e nao podemos emitir carta;VAL-1
+agencia solicitou o desmembramento dos pis;VAL-1
+faturas foram emitidas separadamente;NEG-1
+metade deste valor;QTD-1
+cliente exigente e pede que informe o cnpj;DAD-7
+nao ajustei a divergencia de centavos;VAL-3
+emitida de forma manual dentro do ambiente nacional;DAD-6
+competencia incorreta;SIS-3
+cadastro no portal do cliente;PRA-2
+documento de compliance;PRA-2
+enviaram documentos para cadastro;DAD-1
+o endereco informado na nf esta incorreto;DAD-4
+nome da campanha errado;DAD-7
+emitida antes da os da prefeitura;PRA-2
+por falta de espaco;IBP-1
+questao do iss;PRA-2
+nao faturar por solicitacao da pessoa k;DEC-2
+ajuste no valor do pacote;VAL-1
+transferido de negociacao mas nao conferido o valor;VAL-2
+consumo total do saldo;VAL-1
+precisava que todas as notas de setembro;PRA-2
+pacote antecipado (apex);NEG-1
+portal mma, porem o cliente tem janela;PRA-2
+deve aguardar liberacao;PRA-1
+planilha de nao autorizacao de faturamento;PRA-1
+processo burocratico;DUP-1
+limite de 220 caracteres;DAD-7
+produtora e agencia contestaram os materiais;VAL-5
+cobranca de uma praca mais a qual nao encaminhou;VAL-5
+secomweb;VAL-1
+codigos invertidos na informacao disponibilizada;DAD-2
+faturado pelo liquido e deve ser pelo bruto;VAL-2
+como th (codigo de testemunhal;VAL-2
+tipo comercial th;VAL-2
+o cliente ainda possui participacao governamental;PRA-2
+compensacao em duplicidade;VAL-1
+transacao 65594;SIS-3
+o cliente republicaria;DEC-1
+troca do programa de cod193 para cod857;VAL-1
+corrigir o periodo;DAD-7
+plano foi feito com tabela congelada;VAL-1
+agencia cadastrou mapa;NEG-1
+merchan da empresa 11;IBP-1
+carta de desconto para gov desatualizada;VAL-1
+notas fiscais de cache, tambem foram emitidas com os cnpj;DAD-1
+gdf na sua porta;DAD-6
+nao era para emitir nota de cache;VAL-5
+derivado de uma acao bonificada;VAL-5
+nao e mais permitido credito associado;DEC-2
+dificuldades para subir o mapa;DUP-1
+solicitacao em duplicidade;DUP-1
+empresa 10;VAL-1
+houve baixa de falhas;IBP-1
+conforme a veiculacao efetivamente realizada;VAL-2
+valor exibido e faturado estar em divergencia;VAL-1
+enderecos de e-mail para envio das notas erroneamente;DAD-7
+pi no 709535;VAL-2
+instabilidade para baixar a nota;SIS-2
+valores a maior do que negociado;VAL-2
+comprovante de exibicao ja estava fechado;PRA-1
+pessoa k;DEC-2
+empresa 41;DAD-1
+contra a empresa 24;DAD-1
+de dm para empresa 51;DAD-2
+1.501,79;VAL-3
+ANALISTA;USUARIO

@@ -1,0 +1,87 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/1.0.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "CY24SU10",
+      "reportVersionAtImport": "5.61",
+      "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "tema_cancelamentos_sbt.json",
+      "reportVersionAtImport": "5.61",
+      "type": "RegisteredResources"
+    }
+  },
+  "layoutOptimization": "None",
+  "objects": {
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "CY24SU10",
+          "path": "BaseThemes/CY24SU10.json",
+          "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "fundo_capa.png",
+          "path": "fundo_capa.png",
+          "type": "Image"
+        },
+        {
+          "name": "fundo_menu.png",
+          "path": "fundo_menu.png",
+          "type": "Image"
+        },
+        {
+          "name": "fundo_conteudo.png",
+          "path": "fundo_conteudo.png",
+          "type": "Image"
+        },
+        {
+          "name": "logo_sbt_branco.png",
+          "path": "logo_sbt_branco.png",
+          "type": "Image"
+        },
+        {
+          "name": "logo_sbt_cores.png",
+          "path": "logo_sbt_cores.png",
+          "type": "Image"
+        },
+        {
+          "name": "tema_cancelamentos_sbt.json",
+          "path": "tema_cancelamentos_sbt.json",
+          "type": "CustomTheme"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "defaultDrillFilterOtherVisuals": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": true,
+    "useDefaultAggregateDisplayName": true
+  }
+}

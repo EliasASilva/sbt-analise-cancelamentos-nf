@@ -1,0 +1,5 @@
+﻿# Ajustes manuais de categoria. Linhas que começam com # são ignoradas.
+# Use quando o classificador errar: informe a nota (transacao + emp_faturamento) e o código certo do dicionário.
+# Exemplo (sem o #):
+# 2601840060;053;SIS-2;caracteres - conferido pelo analista
+transacao;emp_faturamento;cod_categoria;observacao

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.0.0/schema.json",
+  "pageOrder": [
+    "p01_capa",
+    "p02_menu",
+    "p03_cenario",
+    "p04_motivos",
+    "p05_responsabilidade",
+    "p06_onde_atacar",
+    "p07_tendencia",
+    "p08_prazo",
+    "p09_produto"
+  ],
+  "activePageName": "p01_capa"
+}

@@ -1,0 +1,26 @@
+Execução em 03/12/2026 16:52
+
+=== PRATA (limpeza) ===
+2026_01a11_cancelamentos.xlsx: 1340 lidas, 90 duplicadas removidas, 1250 finais
+
+=== OURO (consolidação e categorização) ===
+
+=== RESUMO POR MÊS ===
+2026-01:  186 notas | R$    18.078.765,78 | 1 para revisar
+2026-02:   72 notas | R$     6.475.433,44 | 0 para revisar
+2026-03:  147 notas | R$    18.859.447,33 | 0 para revisar
+2026-04:   75 notas | R$     4.066.182,37 | 0 para revisar
+2026-05:  177 notas | R$    14.496.451,08 | 0 para revisar
+2026-06:   98 notas | R$    14.684.432,85 | 1 para revisar
+2026-07:  109 notas | R$     9.837.361,17 | 0 para revisar
+2026-08:   69 notas | R$     1.458.410,70 | 0 para revisar
+2026-09:  109 notas | R$    36.483.117,26 | 2 para revisar
+2026-10:   67 notas | R$     3.636.731,23 | 0 para revisar
+2026-11:  141 notas | R$     8.134.753,23 | 1 para revisar
+
+Total: 1250 notas | ajustes manuais aplicados: 0
+Arquivos gerados:
+  dados\ouro\cancelamentos.csv
+  dados\ouro\cancelamentos.xlsx
+  dados\ouro\dicionario_categorias.csv
+  dados\ouro\para_revisar.csv
