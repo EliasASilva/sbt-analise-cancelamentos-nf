@@ -1,0 +1,301 @@
+table cancelamentos
+	lineageTag: f6e4e14f-3adc-409b-896a-681aa73d4591
+
+	column grupo
+		dataType: string
+		lineageTag: 1fe13e68-347e-4a2f-a002-7b64957b2355
+		summarizeBy: none
+		sourceColumn: grupo
+
+		annotation SummarizationSetBy = Automatic
+
+	column cod_cliente
+		dataType: string
+		lineageTag: 1e2949cd-5236-40d8-81e3-4e65628f3948
+		summarizeBy: none
+		sourceColumn: cod_cliente
+
+		annotation SummarizationSetBy = Automatic
+
+	column cod_agencia
+		dataType: string
+		lineageTag: d2da0bac-8525-4f7a-a4ec-bbd97af6143e
+		summarizeBy: none
+		sourceColumn: cod_agencia
+
+		annotation SummarizationSetBy = Automatic
+
+	column emp_faturamento
+		dataType: string
+		lineageTag: f4078209-1f54-437c-83a9-ea55ca08295a
+		summarizeBy: none
+		sourceColumn: emp_faturamento
+
+		annotation SummarizationSetBy = Automatic
+
+	column competencia_campanha
+		dataType: string
+		lineageTag: c516e162-aa2a-4b3c-b8ea-1a5220b6e639
+		summarizeBy: none
+		sourceColumn: competencia_campanha
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_emissao_nf
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: dc1c15a5-0e15-40b6-8518-88e2a84ddc24
+		summarizeBy: none
+		sourceColumn: data_emissao_nf
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column transacao
+		dataType: string
+		lineageTag: 85656e47-df4f-4196-9ab3-c703ccbf0771
+		summarizeBy: none
+		sourceColumn: transacao
+
+		annotation SummarizationSetBy = Automatic
+
+	column numero_cloud
+		dataType: string
+		lineageTag: b90bafd5-521a-415d-802d-0253a9b634eb
+		summarizeBy: none
+		sourceColumn: numero_cloud
+
+		annotation SummarizationSetBy = Automatic
+
+	column competencia
+		dataType: string
+		lineageTag: 959e7bda-7cc0-42b8-b480-84ab1f29b785
+		summarizeBy: none
+		sourceColumn: competencia
+
+		annotation SummarizationSetBy = Automatic
+
+	column natureza
+		dataType: string
+		lineageTag: 42cb2686-c75f-46f4-a5da-ccfa353c93bc
+		summarizeBy: none
+		sourceColumn: natureza
+
+		annotation SummarizationSetBy = Automatic
+
+	column vlr_liquido
+		dataType: double
+		formatString: \R\$ #,##0.00
+		lineageTag: 730b39fe-6bee-410d-91c7-46ceaf447599
+		summarizeBy: sum
+		sourceColumn: vlr_liquido
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_vencimento
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 6e769c02-da78-4265-ad0a-0b1d9a371c04
+		summarizeBy: none
+		sourceColumn: data_vencimento
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_pagamento
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 6a801ac0-a88a-4515-8e7d-b2e9aada541e
+		summarizeBy: none
+		sourceColumn: data_pagamento
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column cod_cancelamento
+		dataType: string
+		lineageTag: 8845e54f-0e56-4ae9-9f82-3b5c28fbeecc
+		summarizeBy: none
+		sourceColumn: cod_cancelamento
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_cancelamento
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 5ca46cf3-b592-4250-922a-32b87472dd67
+		summarizeBy: none
+		sourceColumn: data_cancelamento
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column mes_cancelamento
+		dataType: string
+		lineageTag: 4bbb23e3-109f-451d-9310-d0be86de9044
+		summarizeBy: none
+		sourceColumn: mes_cancelamento
+
+		annotation SummarizationSetBy = Automatic
+
+	column ano_mes_cancelamento
+		dataType: string
+		lineageTag: 026be98a-3fa0-4a23-8799-48f01f92567d
+		summarizeBy: none
+		sourceColumn: ano_mes_cancelamento
+
+		annotation SummarizationSetBy = Automatic
+
+	column dias_ate_cancelamento
+		dataType: int64
+		formatString: 0
+		lineageTag: 189f7cc2-f7bd-4ff0-a90c-37769a2de433
+		summarizeBy: none
+		sourceColumn: dias_ate_cancelamento
+
+		annotation SummarizationSetBy = Automatic
+
+	column faixa_prazo
+		dataType: string
+		lineageTag: 572a4f71-3e03-4410-bf66-9945c03e2fed
+		summarizeBy: none
+		sourceColumn: faixa_prazo
+
+		annotation SummarizationSetBy = Automatic
+
+	column flag_mes_diferente
+		dataType: string
+		lineageTag: 2f2841d7-4d00-4ba0-b1ce-a9c158addfde
+		summarizeBy: none
+		sourceColumn: flag_mes_diferente
+
+		annotation SummarizationSetBy = Automatic
+
+	column obs_cancelamento
+		dataType: string
+		lineageTag: ba21dc8d-7a4b-4e41-a722-6f608b70a589
+		summarizeBy: none
+		sourceColumn: obs_cancelamento
+
+		annotation SummarizationSetBy = Automatic
+
+	column reemissao
+		dataType: string
+		lineageTag: ca8a5ce3-6966-4ddf-a407-2ce52fb5ac75
+		summarizeBy: none
+		sourceColumn: reemissao
+
+		annotation SummarizationSetBy = Automatic
+
+	column desc_cancelamento
+		dataType: string
+		lineageTag: 045557c7-1970-441b-8b9f-fee6c2fd6311
+		summarizeBy: none
+		sourceColumn: desc_cancelamento
+
+		annotation SummarizationSetBy = Automatic
+
+	column motivo_resumido
+		dataType: string
+		lineageTag: ae8b1859-c0f2-4e39-9cb8-1f0b6f0bdd7e
+		summarizeBy: none
+		sourceColumn: motivo_resumido
+
+		annotation SummarizationSetBy = Automatic
+
+	column area_responsavel
+		dataType: string
+		lineageTag: 988c14f6-2a31-4c5a-a74b-c7a5d505fe14
+		summarizeBy: none
+		sourceColumn: area_responsavel
+
+		annotation SummarizationSetBy = Automatic
+
+	column regional
+		dataType: string
+		lineageTag: 95c96da6-2a08-40ee-8e85-6e32408fac33
+		summarizeBy: none
+		sourceColumn: regional
+
+		annotation SummarizationSetBy = Automatic
+
+	column cod_categoria
+		dataType: string
+		lineageTag: 9f6b6d14-a20b-4dca-8fab-399e1e6f7d2d
+		summarizeBy: none
+		sourceColumn: cod_categoria
+
+		annotation SummarizationSetBy = Automatic
+
+	column macro_categoria
+		dataType: string
+		lineageTag: d5403c04-a172-4811-a882-b3648800b6e5
+		summarizeBy: none
+		sourceColumn: macro_categoria
+
+		annotation SummarizationSetBy = Automatic
+
+	column categoria
+		dataType: string
+		lineageTag: dd81d177-422b-4b03-83fb-575179ceb5d3
+		summarizeBy: none
+		sourceColumn: categoria
+
+		annotation SummarizationSetBy = Automatic
+
+	column origem_categoria
+		dataType: string
+		lineageTag: a53fc3ae-d2b2-488c-af25-2aa9af5a7029
+		summarizeBy: none
+		sourceColumn: origem_categoria
+
+		annotation SummarizationSetBy = Automatic
+
+	column flag_revisar
+		dataType: string
+		lineageTag: 1442f05e-3cae-467c-abfd-3caa3c40b307
+		summarizeBy: none
+		sourceColumn: flag_revisar
+
+		annotation SummarizationSetBy = Automatic
+
+	column categoria_antiga
+		dataType: string
+		lineageTag: b80e90cb-04df-457a-8405-c05b2d97d35d
+		summarizeBy: none
+		sourceColumn: categoria_antiga
+
+		annotation SummarizationSetBy = Automatic
+
+	column arquivo_origem
+		dataType: string
+		lineageTag: 055217b1-f9bd-4752-8052-814ff858d477
+		summarizeBy: none
+		sourceColumn: arquivo_origem
+
+		annotation SummarizationSetBy = Automatic
+
+	column reemissao_desc
+		dataType: string
+		lineageTag: 470f7d57-a6f7-4c0e-a9be-ef9cccca08a3
+		summarizeBy: none
+		sourceColumn: reemissao_desc
+
+		annotation SummarizationSetBy = Automatic
+
+	partition cancelamentos = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(ArquivosOuro{[Name = "cancelamentos.csv"]}[Content], [Delimiter = ";", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabecalhos = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(Cabecalhos, {{"grupo", type text}, {"cod_cliente", type text}, {"cod_agencia", type text}, {"emp_faturamento", type text}, {"competencia_campanha", type text}, {"data_emissao_nf", type date}, {"transacao", type text}, {"numero_cloud", type text}, {"competencia", type text}, {"natureza", type text}, {"vlr_liquido", type number}, {"data_vencimento", type date}, {"data_pagamento", type date}, {"cod_cancelamento", type text}, {"data_cancelamento", type date}, {"mes_cancelamento", type text}, {"ano_mes_cancelamento", type text}, {"dias_ate_cancelamento", Int64.Type}, {"faixa_prazo", type text}, {"flag_mes_diferente", type text}, {"obs_cancelamento", type text}, {"reemissao", type text}, {"desc_cancelamento", type text}, {"motivo_resumido", type text}, {"area_responsavel", type text}, {"regional", type text}, {"cod_categoria", type text}, {"macro_categoria", type text}, {"categoria", type text}, {"origem_categoria", type text}, {"flag_revisar", type text}, {"categoria_antiga", type text}, {"arquivo_origem", type text}}, "pt-BR"),
+				    Reemissao = Table.AddColumn(Tipos, "reemissao_desc", each if [reemissao] = "S" then "reemitida" else "não reemitida", type text)
+				in
+				    Reemissao
+
+	annotation PBI_ResultType = Table

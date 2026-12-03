@@ -1,0 +1,24 @@
+table 'Aliquota Imposto'
+	lineageTag: ffa15db6-2d18-4f84-8138-2d4d75c36dd3
+
+	measure 'Aliquota Imposto Valor' = SELECTEDVALUE ( 'Aliquota Imposto'[Aliquota Imposto], 0.28 )
+		formatString: 0.0%
+		lineageTag: a6e62cde-c533-4f92-aa05-b782299f2c16
+
+	column 'Aliquota Imposto'
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 215ab130-07fc-4b46-96ba-4c96396b97ab
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition 'Aliquota Imposto' = calculated
+		mode: import
+		source = GENERATESERIES ( 0, 0.5, 0.005 )

@@ -1,0 +1,14 @@
+expression Pasta = "C:\Users\eliassilva\OneDrive - Grupo Silvio Santos\Área de Trabalho\Projetos\projeto_cancelamentos - Anonimo\dados\ouro\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: a06b20b9-cebf-4b9b-b7c2-e64bf77cf193
+
+	annotation PBI_ResultType = Text
+
+expression ArquivosOuro =
+		let
+		    Fonte = Folder.Files(Pasta)
+		in
+		    Fonte
+	lineageTag: 5f53a909-8c69-48d9-9da8-34cefb7c3ac5
+
+	annotation PBI_ResultType = Table
+
