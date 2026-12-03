@@ -1,160 +1,160 @@
-# Projeto Cancelamentos – Faturamento SBT
+# Análise de cancelamentos de notas fiscais · SBT
 
-> **Dados anonimizados.** Este repositório é uma cópia do projeto real, feita para portfólio.
-> Clientes, agências e grupos viraram códigos fictícios (`CLI001`, `AGE001`, `GRP001`);
-> transações e números de PI/NF foram trocados; nomes de pessoas, empresas e logins nos motivos
-> foram substituídos; e os valores foram alterados. Datas, produtos, códigos de cancelamento e a
-> estrutura dos motivos foram mantidos, por isso a classificação dá o mesmo resultado da base real.
+Pipeline de dados em Python que limpa, consolida e **classifica automaticamente os motivos de cancelamento** de notas fiscais. O resultado alimenta um relatório em **Power BI** com o impacto em imposto e a penalidade prevista pela reforma tributária.
 
+![Python](https://img.shields.io/badge/Python-3.11+-3776AB?logo=python&logoColor=white)
+![pandas](https://img.shields.io/badge/pandas-2.x-150458?logo=pandas&logoColor=white)
+![Power BI](https://img.shields.io/badge/Power%20BI-PBIP-F2C811?logo=powerbi&logoColor=black)
 
-Automatiza a análise mensal de notas canceladas: limpa a base que o TI envia,
-categoriza os motivos de cancelamento e gera a base final para o Power BI.
-
-Segue a **arquitetura medalhão**:
-
-| Camada | Pasta | O que tem |
-|---|---|---|
-| Bronze | `dados/bronze/` | O arquivo **cru**, exatamente como o TI mandou. Nunca editar. |
-| Prata | `dados/prata/` | Um CSV limpo por arquivo bronze (datas, valores, nomes de colunas, sem duplicadas). |
-| Ouro | `dados/ouro/` | Base única de todos os meses, categorizada, pronta para o BI. |
+> **Dados anonimizados.** Este repositório é uma cópia do projeto em produção, preparada para portfólio:
+> - clientes, agências e grupos foram substituídos por códigos fictícios (`CLI001`, `AGE001`, `GRP001`);
+> - números de transação, PI e NF foram trocados;
+> - nomes de pessoas, empresas e usuários citados nos motivos foram removidos;
+> - os valores foram alterados.
+>
+> Datas, produtos, códigos de cancelamento e a estrutura dos motivos foram preservados. Por isso a classificação produz o mesmo resultado da base original.
 
 ---
 
-## 1. Preparar o computador (só na primeira vez)
+## Contexto
 
-### 1.1 Instalar o Python
-1. Acesse https://www.python.org/downloads/ e baixe a versão mais recente (3.11 ou superior).
-2. Na instalação, **marque a opção "Add python.exe to PATH"** e clique em *Install Now*.
-3. Para conferir, abra o **Prompt de Comando** (tecla Windows → digite `cmd`) e rode:
-   ```
-   python --version
-   ```
-   Deve aparecer algo como `Python 3.12.x`.
+Todo mês, o Faturamento analisa as notas fiscais canceladas, extraídas do sistema **SCTV**. O motivo de cada cancelamento é registrado em **texto livre**, e até então era lido e classificado manualmente, nota por nota, para montar a apresentação mensal.
 
-> Se o computador da empresa bloquear a instalação, peça ao TI para instalar o Python
-> ou use o Anaconda/Miniconda, se já estiver liberado.
+Esse processo tinha três problemas:
 
-### 1.2 Instalar as bibliotecas do projeto
-No Prompt de Comando, entre na pasta do projeto e instale:
-```
-cd caminho\da\pasta\projeto_cancelamentos
-pip install -r requirements.txt
+- **Tempo:** centenas de notas lidas à mão a cada fechamento.
+- **Inconsistência:** o mesmo motivo recebia categorias diferentes em meses diferentes, o que impedia comparar a evolução.
+- **Risco fiscal sem medida:** a reforma tributária (LC 214/2025, art. 341-G, XVII) prevê multa para cancelamentos depois do fato gerador ou do prazo. Faltava estimar quanto isso representa.
+
+## Solução
+
+```mermaid
+flowchart LR
+    A[Base extraída do SCTV<br/>.xlsx / .csv] --> B[Bronze<br/>arquivo original]
+    B --> C[Prata<br/>limpeza e padronização]
+    C --> D[Ouro<br/>enriquecimento e classificação]
+    D --> E[Power BI<br/>9 páginas de análise]
 ```
 
----
-
-## 2. Rotina mensal (todo fechamento)
-
-1. **Peça a base ao TI** como você já faz.
-2. **Salve o arquivo em `dados/bronze/`** sem mexer em nada. Use um nome com ano e mês,
-   por exemplo `2026_12_cancelamentos.xlsx`. Pode ser `.xlsx` ou `.csv`.
-3. **Rode o projeto**: dê dois cliques em `executar.bat`.
-   (Ou, no Prompt de Comando, dentro da pasta: `python executar.py`.)
-4. **Leia o resumo** que aparece na tela (também fica salvo em `dados/ouro/log_execucao.txt`):
-   quantas notas por mês, quantas duplicadas foram removidas e quantas precisam de revisão.
-5. **Revise** `dados/ouro/para_revisar.csv`. Se alguma nota estiver na categoria errada,
-   corrija em `revisao/ajustes_manuais.csv` (ver seção 4) e rode de novo.
-6. **Atualize o Power BI** (botão *Atualizar*). Ele lê `dados/ouro/cancelamentos.csv`.
-
-O projeto sempre reprocessa **todos** os arquivos da pasta bronze. Então pode rodar quantas
-vezes quiser: o resultado é sempre o mesmo e nada é duplicado.
-
----
-
-## 3. O que é gerado na pasta `dados/ouro/`
-
-| Arquivo | Para que serve |
+| Camada | O que acontece |
 |---|---|
-| `cancelamentos.csv` | Fonte do Power BI (separador `;`, decimal `,`, datas `AAAA-MM-DD`). |
-| `cancelamentos.xlsx` | Mesma base em Excel formatado, para consulta e tabela dinâmica. |
-| `dicionario_categorias.csv` | Lista de categorias com definição. Use como tabela dimensão no BI. |
-| `para_revisar.csv` | Notas com motivo genérico demais (código `REV`). |
-| `log_execucao.txt` | Resumo da última execução. |
+| **Bronze** | O arquivo original, sem nenhuma alteração. |
+| **Prata** | Padroniza nomes de colunas, converte datas e valores (formatos brasileiro e americano), corrige códigos e remove linhas duplicadas. |
+| **Ouro** | Consolida todos os meses, calcula prazos e indicadores, identifica a área responsável e classifica cada motivo. Gera o CSV que o Power BI lê. |
 
-### Colunas da base
-- **Vêm do sistema** (só renomeadas): `grupo`, `cod_cliente`, `cod_agencia`, `emp_faturamento`,
-  `competencia_campanha`, `data_emissao_nf`, `transacao`, `numero_cloud`, `competencia`,
-  `natureza`, `vlr_liquido`, `data_vencimento`, `data_pagamento`, `cod_cancelamento`,
-  `data_cancelamento`, `obs_cancelamento`, `reemissao`, `desc_cancelamento`.
-- **Geradas pelo projeto**:
-  - `mes_cancelamento` / `ano_mes_cancelamento` – a partir de `data_cancelamento`.
-  - `dias_ate_cancelamento` / `faixa_prazo` – dias entre `data_emissao_nf` e `data_cancelamento`, e a faixa (até 7, 8–30, 31–90, 91–180, mais de 180 dias).
-  - `flag_mes_diferente` – `S` quando a nota foi cancelada em mês diferente do mês de emissão.
-  - `motivo_resumido` – o texto do motivo sem "MOT.", solicitante, aprovador e assinatura.
-  - `area_responsavel` – **quem** errou, a partir de `cod_cancelamento`.
-  - `regional` – SP, RJ, DF… a partir de `desc_cancelamento`.
-  - `cod_categoria`, `macro_categoria`, `categoria` – **o que** aconteceu.
-  - `origem_categoria` – `regra` (classificador) ou `ajuste_manual` (corrigido por você).
-  - `flag_revisar` – `S` quando o motivo não permite classificar.
-  - `categoria_antiga` – sua categorização manual de jan–out/2026 (só histórico).
-  - `arquivo_origem` – de qual arquivo bronze a nota veio.
+O pipeline sempre reprocessa todos os arquivos da camada bronze. Pode ser executado quantas vezes for preciso, sem duplicar nada.
 
----
+## Classificação dos motivos
 
-## 4. Corrigindo uma categoria (sem mexer no código)
+Cada nota recebe duas informações independentes:
 
-Abra `revisao/ajustes_manuais.csv` no Excel ou Bloco de Notas e acrescente uma linha:
+| Dimensão | Pergunta | Origem |
+|---|---|---|
+| **Área responsável** | Quem originou o erro? | Código de cancelamento registrado no sistema |
+| **Categoria** | O que aconteceu? | Texto do motivo, interpretado por regras |
+
+São **31 categorias em 11 grupos**: Valor, Falha de Ibope, Exibição, Dados da nota, Sistema e fiscal, Negociação, Prazo e fluxo, Quantidade de notas, Duplicidade, Decisão/Outros e Revisar. A definição de cada uma está em `dados/ouro/dicionario_categorias.csv`.
+
+O classificador (`src/classificador.py`) aplica, nesta ordem:
+
+1. **Regras locais** (`revisao/regras_locais.csv`): casos específicos, validados um a um.
+2. **Regras gerais**: expressões regulares por categoria. A primeira que se aplica ao texto define a categoria.
+3. **Regras de negócio:**
+   - *Falha de Ibope* só quando o motivo cita a falha de Ibope e a responsabilidade não é do Faturamento.
+   - Se a falha afetou um produto que não é veiculação (geração, agenciamento, cachê, licenciamento), a nota vai para a categoria de recálculo do produto.
+4. **Ajustes manuais** (`revisao/ajustes_manuais.csv`): correção pontual de uma nota, sem alterar o código.
+
+Motivos genéricos demais para classificar recebem o código `REV` e aparecem em `dados/ouro/para_revisar.csv`.
+
+## Principais resultados
+
+Números da base de janeiro a novembro de 2026 (1.250 notas). Os percentuais da base anonimizada ficam próximos aos da base original.
+
+- **9 das 31 categorias** concentram **80% do valor cancelado**. A principal, solicitação superior/decisão interna, responde sozinha por cerca de 22%.
+- **73% das notas** são canceladas em um mês diferente do mês de emissão, o que afeta fechamentos já encerrados.
+- **22% do valor** é cancelado **mais de 180 dias** depois da emissão.
+- **37% do valor** cancelado **não é reemitido**: é receita que de fato deixa de ser faturada.
+- **10 clientes** respondem por **60% do valor**, de um total de 316.
+- Só **0,4% das notas** ficam sem classificação automática.
+
+## Relatório em Power BI
+
+O relatório (`powerbi/Cancelamentos.pbip`) segue a identidade visual da marca e tem navegação entre as páginas:
+
+| Página | Pergunta que responde |
+|---|---|
+| Cenário anual | Quanto foi cancelado no ano, mês a mês, e qual o imposto e a penalidade estimados? |
+| Motivos do mês | O que levou aos cancelamentos no mês escolhido? |
+| Responsabilidade | Quais áreas e regionais originaram os cancelamentos? |
+| Onde atacar | Quais poucos motivos explicam a maior parte do valor (Pareto)? |
+| Tendência | Os motivos estão aumentando ou diminuindo? |
+| Prazo e reemissão | Quanto tempo leva para cancelar e quanto do valor não volta a ser faturado? |
+| Produto e clientes | Em quais produtos e clientes os cancelamentos se concentram? |
+
+**Imposto estimado:** valor cancelado × alíquota (padrão de 28%, ajustável no relatório). **Penalidade:** 66% do imposto quando o cancelamento é posterior ao fato gerador, e 33% quando é posterior ao prazo. Os valores são estimativas para dimensionar o risco, não um cálculo fiscal oficial.
+
+A explicação de cada página está em [`powerbi/README.md`](powerbi/README.md).
+
+## Como executar
+
+**Requisitos:** Python 3.11 ou superior e Power BI Desktop.
+
+```bash
+python -m venv .venv
+.venv\Scripts\activate          # Windows
+pip install -r requirements.txt
+python executar.py              # ou dois cliques em executar.bat
 ```
-transacao;emp_faturamento;cod_categoria;observacao
-2601840060;053;SIS-2;caracteres - conferido
+
+O resumo da execução aparece na tela e também fica salvo em `dados/ouro/log_execucao.txt`: notas por mês, duplicadas removidas e notas para revisão.
+
+**Para abrir o relatório:**
+1. Abra `powerbi/Cancelamentos.pbip`.
+2. Vá em **Transformar dados → Editar parâmetros → Pasta** e informe o caminho completo da pasta `dados/ouro`.
+3. Clique em **Atualizar**.
+
+## Estrutura
+
 ```
-- `transacao` e `emp_faturamento` identificam a nota (a mesma transação pode existir em empresas diferentes).
-- `cod_categoria` precisa existir em `dicionario_categorias.csv`. Código inválido é ignorado e avisado no log.
-- O ajuste manual **sempre vence** a regra automática.
-
-Esses ajustes também vão servir de material de treino quando formos para o Machine Learning.
-
----
-
-## 5. Como a categorização funciona
-
-O arquivo `src/classificador.py` tem três partes:
-1. **TAXONOMIA** – as categorias, com código, grupo e definição.
-2. **REGRAS** – expressões genéricas que levam a cada categoria. A primeira que "casar" com o
-   motivo vence.
-3. **Regras locais** (`revisao/regras_locais.csv`) – casos lidos um a um, com trechos reais de
-   motivos (nomes de clientes, pessoas, números de PI). Têm prioridade sobre as REGRAS. Linhas com `USUARIO` na segunda coluna são os logins que assinam o
-   motivo (ex.: `ANALISTA;USUARIO`), para o texto da assinatura não entrar no motivo.
-4. **Falha de Ibope** – só quando o motivo diz "falha de Ibope", e nunca com responsabilidade
-   do Faturamento. O que não foi ao ar sem citar Ibope vai para *Veiculação não realizada*.
-5. **Regra por produto** – *Falha de Ibope* só vale para produto de veiculação.
-   Se a falha afetou Geração, ANTCFA, Agenciamento, Cachê ou Licenciamento, a nota vai para
-   o recálculo do produto (`VAL-4` para agenciamento, `VAL-5` para os demais).
-
-Se uma situação nova começar a se repetir nos ajustes manuais, vale transformar em regra.
-
----
-
-## 6. Estrutura do projeto
-```
-projeto_cancelamentos/
-├── executar.py            # roda tudo: bronze -> prata -> ouro
-├── executar.bat           # atalho de dois cliques no Windows
+├── executar.py / executar.bat     # executa o pipeline completo
 ├── requirements.txt
 ├── src/
-│   ├── config.py          # pastas, nomes de colunas, ordem final
-│   ├── prata.py           # limpeza
-│   ├── ouro.py            # enriquecimento, ajustes, exportação
-│   └── classificador.py   # categorias e regras
+│   ├── config.py                  # caminhos, colunas e ordem final
+│   ├── prata.py                   # limpeza e padronização
+│   ├── ouro.py                    # enriquecimento, classificação e exportação
+│   └── classificador.py           # taxonomia e regras
 ├── revisao/
-│   ├── ajustes_manuais.csv          # correções por nota
-│   └── regras_locais.csv            # regras de casos específicos
-├── powerbi/                         # relatório (PBIP) e README das análises
-└── dados/
-    ├── bronze/
-    ├── prata/
-    └── ouro/
+│   ├── regras_locais.csv          # regras de casos específicos
+│   └── ajustes_manuais.csv        # correções pontuais por nota
+├── dados/
+│   ├── bronze/                    # arquivo original
+│   ├── prata/                     # arquivo limpo
+│   └── ouro/                      # base final, dicionário e notas para revisar
+└── powerbi/                       # relatório no formato PBIP (modelo TMDL + relatório PBIR)
 ```
 
-## 7. Se der erro
-- **"faltam as colunas …"**: o TI mudou o layout da base. Compare os nomes das colunas com
-  `RENOMEAR` em `src/config.py`.
-- **"ATENÇÃO: datas/valores que não puderam ser convertidos"**: abra o arquivo bronze e veja
-  se veio algum formato diferente nessas colunas.
-- **Arquivo aberto no Excel**: feche `cancelamentos.xlsx` antes de rodar, senão o Windows
-  não deixa sobrescrever.
+## Dicionário de dados (colunas geradas)
 
-## 8. Sobre os dados deste repositório
-A pasta `dados/` traz a base anonimizada (janeiro a novembro de 2026) e o resultado já
-processado. Para testar, basta rodar o `executar.bat`: ele refaz `prata/` e `ouro/` a partir de
-`bronze/`. No projeto real, a pasta `dados/` fica fora do GitHub.
+| Coluna | Descrição |
+|---|---|
+| `dias_ate_cancelamento` / `faixa_prazo` | Dias entre emissão e cancelamento, e a faixa (até 7, 8–30, 31–90, 91–180, mais de 180) |
+| `flag_mes_diferente` | `S` quando a nota foi cancelada em mês diferente da emissão |
+| `motivo_resumido` | Texto do motivo sem cabeçalho, solicitante, aprovador e assinatura |
+| `area_responsavel` / `regional` | Quem originou o cancelamento e a regional |
+| `cod_categoria` / `macro_categoria` / `categoria` | O que aconteceu, na taxonomia do projeto |
+| `origem_categoria` | `regra` (classificador) ou `ajuste_manual` |
+| `flag_revisar` | `S` quando o motivo não permite classificar |
+
+## Próximos passos
+
+- Treinar um modelo de **classificação de texto** (machine learning) com a base já rotulada pelas regras, para comparar com a abordagem atual e ampliar a cobertura de casos novos.
+- Gerar alertas automáticos quando uma categoria crescer acima da média dos meses anteriores.
+
+## Tecnologias
+
+Python · pandas · openpyxl · Power BI (DAX, Power Query, PBIP/TMDL) · arquitetura medalhão
+
+---
+
+**Elias Silva** · Analista de Dados e Faturamento
+[LinkedIn](https://www.linkedin.com/in/elias-silva-b45428116/) · [GitHub](https://github.com/EliasASilva)
