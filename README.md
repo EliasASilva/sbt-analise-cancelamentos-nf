@@ -59,18 +59,20 @@ Cada nota recebe duas informações independentes:
 | **Área responsável** | Quem originou o erro? | Código de cancelamento registrado no sistema |
 | **Categoria** | O que aconteceu? | Texto do motivo, interpretado por regras |
 
-São **31 categorias em 11 grupos**: Valor, Falha de Ibope, Exibição, Dados da nota, Sistema e fiscal, Negociação, Prazo e fluxo, Quantidade de notas, Duplicidade, Decisão/Outros e Revisar. A definição de cada uma está em `dados/ouro/dicionario_categorias.csv`.
+São **32 categorias em 12 grupos**: Valor, Falha de Ibope, Exibição, Prestação de serviço, Dados da nota, Sistema e fiscal, Negociação, Prazo e fluxo, Quantidade de notas, Duplicidade, Decisão/Outros e Revisar. A definição de cada uma está em `dados/ouro/dicionario_categorias.csv`.
 
 O classificador (`src/classificador.py`) aplica, nesta ordem:
 
 1. **Regras locais** (`revisao/regras_locais.csv`): casos específicos, validados um a um.
 2. **Regras gerais**: expressões regulares por categoria. A primeira que se aplica ao texto define a categoria.
 3. **Regras de negócio:**
-   - *Falha de Ibope* só quando o motivo cita a falha de Ibope e a responsabilidade não é do Faturamento.
-   - Se a falha afetou um produto que não é veiculação (geração, agenciamento, cachê, licenciamento), a nota vai para a categoria de recálculo do produto.
+   - *Falha de Ibope* só quando o motivo cita a falha de Ibope.
+   - Falha de Ibope só existe em produto de veiculação. Geração (tráfego de material), cachê e licenciamento de marca são **prestação de serviço**, sem veiculação: se o serviço não aconteceu, a categoria é *Serviço não prestado*. No agenciamento, a nota vai para o recálculo do agenciamento.
 4. **Ajustes manuais** (`revisao/ajustes_manuais.csv`): correção pontual de uma nota, sem alterar o código.
 
-Motivos genéricos demais para classificar recebem o código `REV` e aparecem em `dados/ouro/para_revisar.csv`.
+Motivos genéricos demais para classificar recebem o código `REV` e vão para revisão.
+
+**Checagem de consistência:** o Faturamento não tem como originar uma falha de Ibope. Quando o motivo cita falha de Ibope e o código de cancelamento é do Faturamento, a combinação indica um erro de lançamento de quem cancelou a nota. Ela vai para revisão com um alerta, em vez de ser classificada automaticamente.
 
 ## Modelo de machine learning
 
@@ -81,7 +83,7 @@ As regras definem a categoria oficial. O modelo funciona como **segunda opinião
 | Entrada | Motivo resumido, produto (natureza) e área responsável |
 | Representação | TF-IDF de palavras (1 e 2 palavras) e de trechos de 3 a 5 letras, que toleram erros de digitação e abreviações |
 | Classificador | Regressão logística com pesos balanceados entre as categorias |
-| Regras de negócio | As previsões respeitam as mesmas restrições das regras: responsabilidade do Faturamento nunca é Falha de Ibope; produto que não é veiculação nunca é Falha de Ibope nem Veiculação não realizada |
+| Regras de negócio | As previsões respeitam a mesma restrição das regras: produto que não é veiculação nunca é Falha de Ibope nem Veiculação não realizada |
 | Validação | Validação cruzada em 5 partes, **agrupada por texto**: motivos idênticos ficam sempre na mesma parte, então o modelo é testado só em textos que nunca viu |
 
 **Resultados na validação** (`dados/ouro/modelo_metricas.txt`):
@@ -101,13 +103,13 @@ As regras definem a categoria oficial. O modelo funciona como **segunda opinião
 **Limitações:**
 - **Rótulos vindos das regras:** as respostas usadas no treino vêm das regras e dos ajustes manuais. O acerto mede o quanto o modelo reproduz essa classificação, e não se ela está correta. O próximo passo é rotular manualmente uma amostra para medir a qualidade de verdade.
 - **Categorias com um único texto repetido:** o modelo não consegue aprendê-las na validação agrupada, e elas aparecem com acerto zero no relatório por categoria.
-- **Base pequena:** 1.250 notas para 31 categorias. O desempenho tende a melhorar a cada mês, conforme a base cresce.
+- **Base pequena:** 1.250 notas para 32 categorias. O desempenho tende a melhorar a cada mês, conforme a base cresce.
 
 ## Principais resultados
 
 Números da base de janeiro a novembro de 2026 (1.250 notas). Os percentuais da base anonimizada ficam próximos aos da base original.
 
-- **9 das 31 categorias** concentram **80% do valor cancelado**. A principal, solicitação superior/decisão interna, responde sozinha por cerca de 22%.
+- **9 das 32 categorias** concentram **80% do valor cancelado**. A principal, solicitação superior/decisão interna, responde sozinha por cerca de 22%.
 - **73% das notas** são canceladas em um mês diferente do mês de emissão, o que afeta fechamentos já encerrados.
 - **22% do valor** é cancelado **mais de 180 dias** depois da emissão.
 - **37% do valor** cancelado **não é reemitido**: é receita que de fato deixa de ser faturada.

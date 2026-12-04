@@ -23,11 +23,13 @@ TAXONOMIA = {
     "VAL-5": ("Valor", "Não faturar - cobrança indevida ou deduzida da VL",
               "Não deveria ter sido faturado: será deduzido da venda líquida do executivo, cachê indevido, repasse, custo inexistente."),
     "IBP-1": ("Falha de Ibope", "Falha de Ibope",
-              "Só quando o motivo diz falha de Ibope. Nunca com responsabilidade do Faturamento. Só para produtos de veiculação; geração, agenciamento, cachê, licenciamento e ANTCFA vão para o recálculo do produto."),
+              "Só quando o motivo diz falha de Ibope e o produto é de veiculação. Geração, cachê e licenciamento são prestação de serviço (não há veiculação); agenciamento vai para o recálculo."),
     "EXI-1": ("Exibição", "Veiculação diferente do vendido",
               "Foi ao ar, mas errado: material, produto ou programa diferente do vendido."),
     "EXI-2": ("Exibição", "Veiculação não realizada (sem falha de Ibope)",
               "Não foi ao ar ou foi abatido (falhas de checking/CKIC, falhas regionais, praça, falta de espaço, ação não feita), mas o motivo não cita falha de Ibope."),
+    "SRV-1": ("Prestação de serviço", "Serviço não prestado",
+              "Produto que é prestação de serviço, sem veiculação (geração/tráfego de material, cachê, licenciamento de marca), que não foi realizado: material não trafegado, artista não fez ou recusou a ação, serviço não entregue."),
     "DAD-1": ("Dados da nota", "Cliente/CNPJ incorreto",
               "Nota emitida para o cliente ou CNPJ errado, ou troca do pagador."),
     "DAD-2": ("Dados da nota", "Agência incorreta ou cliente x agência invertidos",
@@ -250,13 +252,20 @@ def regional(descr) -> str:
 #    Se a falha afetou outro produto, a nota foi cancelada para recalcular esse produto.
 # ---------------------------------------------------------------------------
 NAO_VEICULACAO = ("GERA", "ANTCFA", "AGEN", "CACH", "LICENC")
+PRESTACAO_SERVICO = ("GERA", "CACH", "LICENC")   # serviço sem veiculação: se falhou, o serviço não foi prestado
 
 
 def classificar_linha(texto, natureza, cod_canc=None) -> str:
     cod = classificar(texto)
     if cod == "IBP-1" and area_responsavel(cod_canc) == "Faturamento":
-        return "REV"   # Faturamento nunca é falha de Ibope: revisar e definir a categoria
+        # Faturamento não tem como originar uma falha de Ibope: se o motivo fala em Ibope e o código
+        # de cancelamento é do Faturamento, houve erro de lançamento de quem cancelou -> revisar.
+        return "REV"
     nat = (natureza or "").strip().upper() if isinstance(natureza, str) else ""
     if cod in ("IBP-1", "EXI-2") and nat.startswith(NAO_VEICULACAO):
-        return "VAL-4" if nat.startswith("AGEN") else "VAL-5"
+        if nat.startswith("AGEN"):
+            return "VAL-4"                       # agenciamento recalculado por causa da falha
+        if nat.startswith(PRESTACAO_SERVICO):
+            return "SRV-1"                       # geração, cachê, licenciamento: serviço não prestado
+        return "VAL-5"
     return cod
