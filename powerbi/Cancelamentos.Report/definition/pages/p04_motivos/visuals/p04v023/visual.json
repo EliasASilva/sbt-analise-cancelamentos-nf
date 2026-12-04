@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "p04v023",
   "position": {
     "x": 340,
@@ -28,6 +28,7 @@
               },
               "queryRef": "dicionario.macro_categoria",
               "nativeQueryRef": "macro_categoria",
+              "active": true,
               "displayName": "grupo de motivo"
             },
             {
@@ -43,6 +44,7 @@
               },
               "queryRef": "dicionario.categoria",
               "nativeQueryRef": "categoria",
+              "active": false,
               "displayName": "categoria"
             }
           ]
@@ -176,20 +178,6 @@
               "expr": {
                 "Literal": {
                   "Value": "4D"
-                }
-              }
-            },
-            "gridVerticalEnabled": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            },
-            "autoSizeColumnWidth": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
                 }
               }
             }

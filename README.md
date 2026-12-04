@@ -36,7 +36,7 @@ flowchart LR
     C --> D[Ouro<br/>classificação por regras]
     D --> E[Power BI<br/>9 páginas de análise]
     D --> F[Modelo de ML<br/>sugestões e divergências]
-    F --> G[Revisão humana<br/>ajustes_manuais.csv]
+    F --> G[Revisão humana<br/>revisar.xlsx]
     G -->|próxima execução| D
 ```
 
@@ -94,7 +94,7 @@ As regras definem a categoria oficial. O modelo funciona como **segunda opinião
 | Acerto quando a confiança é de 60% ou mais (43% das notas) | **94,4%** |
 
 **Como o resultado é usado** (`dados/ouro/modelo_previsoes.csv`):
-- **Notas em Revisar:** o modelo sugere uma categoria, com o grau de confiança, direto no `para_revisar.csv` e na planilha de consulta. Cada sugestão já vem com a linha pronta para `revisao/ajustes_manuais.csv`: a pessoa confere e, se concordar, cola a linha. A decisão final continua sendo humana.
+- **Planilha de revisão (`revisao/revisar.xlsx`):** a cada execução, o pipeline gera uma planilha com duas abas: **revisar** (notas sem categoria, decisão obrigatória) e **divergencias** (notas em que o modelo discorda das regras com confiança alta, revisão opcional), mostrando lado a lado a categoria atual e a sugestão do modelo com a confiança. A pessoa escolhe a categoria correta numa lista suspensa. Na execução seguinte, as decisões são gravadas em `revisao/ajustes_manuais.csv` (histórico permanente) e a planilha volta só com o que ainda falta decidir. A decisão final continua sendo humana.
 - **Divergências com confiança alta:** notas em que o modelo discorda das regras com segurança. São as primeiras a conferir, porque indicam uma regra que errou ou um texto ambíguo.
 - **Confiança como critério:** acima de 60%, o modelo acerta 94% das vezes. Abaixo disso, a decisão fica com a revisão manual.
 
@@ -160,10 +160,12 @@ O resumo da execução aparece na tela e também fica salvo em `dados/ouro/log_e
 │   ├── prata.py                   # limpeza e padronização
 │   ├── ouro.py                    # enriquecimento, classificação e exportação
 │   ├── classificador.py           # taxonomia e regras
-│   └── modelo.py                  # modelo de machine learning (scikit-learn)
+│   ├── modelo.py                  # modelo de machine learning (scikit-learn)
+│   └── revisao.py                 # planilha de revisão com escolha da categoria
 ├── revisao/
 │   ├── regras_locais.csv          # regras de casos específicos
-│   └── ajustes_manuais.csv        # correções pontuais por nota
+│   ├── revisar.xlsx               # planilha de revisão (gerada a cada execução)
+│   └── ajustes_manuais.csv        # decisões da revisão (histórico de correções por nota)
 ├── dados/
 │   ├── bronze/                    # arquivo original
 │   ├── prata/                     # arquivo limpo

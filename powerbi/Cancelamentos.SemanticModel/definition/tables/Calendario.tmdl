@@ -3,13 +3,11 @@ table Calendario
 	dataCategory: Time
 
 	column Data
-		dataType: dateTime
-		isNameInferred
 		isKey
 		formatString: dd/mm/yyyy
 		lineageTag: ed7fcbf0-1d9f-4218-a8dc-caab86d67e4f
 		summarizeBy: none
-		isDataTypeInferred
+		isNameInferred
 		sourceColumn: [Data]
 
 		annotation UnderlyingDateTimeDataType = Date
@@ -17,77 +15,63 @@ table Calendario
 		annotation SummarizationSetBy = Automatic
 
 	column Ano
-		dataType: int64
-		isNameInferred
 		formatString: 0
 		lineageTag: 175c5715-8591-497d-9a9c-17b02ca54764
 		summarizeBy: none
-		isDataTypeInferred
+		isNameInferred
 		sourceColumn: [Ano]
 
 		annotation SummarizationSetBy = Automatic
 
 	column MesNum
-		dataType: int64
-		isNameInferred
 		formatString: 0
 		lineageTag: d16f5a7e-6324-4421-8b1f-b00c98ba47e1
 		summarizeBy: none
-		isDataTypeInferred
+		isNameInferred
 		sourceColumn: [MesNum]
 
 		annotation SummarizationSetBy = Automatic
 
 	column Mes
-		dataType: string
-		isNameInferred
-		sortByColumn: MesNum
 		lineageTag: 12c0ec5e-2d47-4855-93d0-85d3ff538adb
 		summarizeBy: none
-		isDataTypeInferred
+		isNameInferred
 		sourceColumn: [Mes]
+		sortByColumn: MesNum
 
 		annotation SummarizationSetBy = Automatic
 
 	column AnoMes
-		dataType: string
-		isNameInferred
 		lineageTag: 26b8ba42-4233-420f-88af-da32c8d17202
 		summarizeBy: none
-		isDataTypeInferred
+		isNameInferred
 		sourceColumn: [AnoMes]
 
 		annotation SummarizationSetBy = Automatic
 
 	column AnoMesNum
-		dataType: int64
-		isNameInferred
 		formatString: 0
 		lineageTag: 618f5817-840e-4c1f-99e2-efe80c50e4b8
 		summarizeBy: none
-		isDataTypeInferred
+		isNameInferred
 		sourceColumn: [AnoMesNum]
 
 		annotation SummarizationSetBy = Automatic
 
 	column 'Mes Ano'
-		dataType: string
-		isNameInferred
-		sortByColumn: AnoMesNum
 		lineageTag: e6273c77-8e30-4d1f-8b4b-12d5d5e2c479
 		summarizeBy: none
-		isDataTypeInferred
+		isNameInferred
 		sourceColumn: [Mes Ano]
+		sortByColumn: AnoMesNum
 
 		annotation SummarizationSetBy = Automatic
 
 	column InicioMes
-		dataType: dateTime
-		isNameInferred
 		formatString: mmm/yyyy
 		lineageTag: a80e073a-2dbb-4b93-a4d3-0f54c621b266
 		summarizeBy: none
-		isDataTypeInferred
+		isNameInferred
 		sourceColumn: [InicioMes]
 
 		annotation UnderlyingDateTimeDataType = Date
@@ -110,3 +94,4 @@ table Calendario
 				        "Mes Ano", SWITCH ( MONTH ( [Data] ), 1, "jan", 2, "fev", 3, "mar", 4, "abr", 5, "mai", 6, "jun", 7, "jul", 8, "ago", 9, "set", 10, "out", 11, "nov", 12, "dez" ) & "/" & RIGHT ( YEAR ( [Data] ), 2 ),
 				        "InicioMes", DATE ( YEAR ( [Data] ), MONTH ( [Data] ), 1 )
 				    )
+

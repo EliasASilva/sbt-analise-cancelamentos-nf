@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "p06v017",
   "position": {
     "x": 340,
@@ -28,6 +28,7 @@
               },
               "queryRef": "dicionario.categoria_curta",
               "nativeQueryRef": "categoria_curta",
+              "active": true,
               "displayName": "categoria"
             }
           ]
@@ -91,33 +92,6 @@
       }
     },
     "objects": {
-      "dataLabels": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "9D"
-                }
-              }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'''Kumbh Sans'', Calibri, sans-serif'"
-                }
-              }
-            }
-          }
-        }
-      ],
       "legend": [
         {
           "properties": {

@@ -13,6 +13,7 @@ import pandas as pd  # noqa: E402
 from config import AJUSTES, BRONZE, OURO, PRATA, RENOMEAR  # noqa: E402
 from ouro import aplicar_ajustes, enriquecer, exportar, finalizar  # noqa: E402
 from prata import ErroDeColunas, limpar  # noqa: E402
+from revisao import gerar_planilha, importar_planilha  # noqa: E402
 
 EXTENSOES = (".xlsx", ".xls", ".xlsm", ".csv")
 
@@ -59,6 +60,9 @@ def main() -> int:
         dizer(f"{n - len(base)} notas repetidas entre arquivos diferentes foram removidas.")
 
     base = enriquecer(base)
+    PLANILHA_REVISAO = AJUSTES.parent / "revisar.xlsx"
+    for msg in importar_planilha(PLANILHA_REVISAO, AJUSTES):
+        dizer(msg)
     base, avisos = aplicar_ajustes(base, AJUSTES)
     for a in avisos:
         dizer(f"  {a}")
@@ -78,6 +82,9 @@ def main() -> int:
     except ImportError:
         dizer("scikit-learn não instalado: rode  pip install -r requirements.txt  (o restante foi gerado normalmente)")
     saidas = exportar(base, OURO, sugestoes) + extras
+    dizer("")
+    for msg in gerar_planilha(base, sugestoes, PLANILHA_REVISAO):
+        dizer(msg)
 
     # ---------------- RESUMO ----------------
     dizer("")

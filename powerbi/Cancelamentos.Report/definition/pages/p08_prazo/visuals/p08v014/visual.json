@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "p08v014",
   "position": {
     "x": 48,
@@ -28,6 +28,7 @@
               },
               "queryRef": "Calendario.Mes Ano",
               "nativeQueryRef": "Mes Ano",
+              "active": true,
               "displayName": "mês"
             }
           ]
@@ -206,11 +207,11 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true,
     "syncGroup": {
       "groupName": "Mes",
       "fieldChanges": true,
       "filterChanges": true
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

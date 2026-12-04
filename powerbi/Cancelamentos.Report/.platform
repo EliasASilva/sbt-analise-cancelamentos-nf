@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Cancelamentos"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "d1c94252-81d9-4d95-92f1-4a1b75ffdcbe"
+  }
+}

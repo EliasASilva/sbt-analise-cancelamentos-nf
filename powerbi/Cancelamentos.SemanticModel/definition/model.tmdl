@@ -10,8 +10,13 @@ annotation __PBI_TimeIntelligenceEnabled = 0
 
 annotation PBI_QueryOrder = ["Pasta","ArquivosOuro","cancelamentos","dicionario"]
 
+annotation PBI_ProTooling = ["DevMode"]
+
 ref table cancelamentos
 ref table dicionario
 ref table Calendario
 ref table 'Aliquota Imposto'
 ref table _Medidas
+
+ref cultureInfo pt-BR
+
