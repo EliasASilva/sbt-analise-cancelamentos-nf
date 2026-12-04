@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "p08v021",
   "position": {
     "x": 340,
@@ -28,6 +28,7 @@
               },
               "queryRef": "cancelamentos.faixa_prazo",
               "nativeQueryRef": "faixa_prazo",
+              "active": true,
               "displayName": "faixa de prazo"
             }
           ]
@@ -54,33 +55,6 @@
       }
     },
     "objects": {
-      "dataLabels": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "9D"
-                }
-              }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'''Kumbh Sans'', Calibri, sans-serif'"
-                }
-              }
-            }
-          }
-        }
-      ],
       "legend": [
         {
           "properties": {

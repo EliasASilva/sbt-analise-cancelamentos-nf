@@ -299,3 +299,4 @@ table cancelamentos
 				    Reemissao
 
 	annotation PBI_ResultType = Table
+

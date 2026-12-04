@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "p03v024",
   "position": {
     "x": 340,
@@ -28,6 +28,7 @@
               },
               "queryRef": "Calendario.Mes",
               "nativeQueryRef": "Mes",
+              "active": true,
               "displayName": "mês"
             }
           ]
@@ -143,20 +144,6 @@
               "expr": {
                 "Literal": {
                   "Value": "4D"
-                }
-              }
-            },
-            "gridVerticalEnabled": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            },
-            "autoSizeColumnWidth": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
                 }
               }
             }

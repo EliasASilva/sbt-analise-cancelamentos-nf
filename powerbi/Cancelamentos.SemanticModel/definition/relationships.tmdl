@@ -5,3 +5,4 @@ relationship 2cc1c371-3a31-4400-af81-00f25437096f
 relationship 176bbfb9-f140-40ab-b56c-8501ede30f59
 	fromColumn: cancelamentos.cod_categoria
 	toColumn: dicionario.cod_categoria
+

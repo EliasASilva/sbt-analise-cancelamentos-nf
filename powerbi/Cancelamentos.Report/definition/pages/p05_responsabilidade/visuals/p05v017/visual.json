@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "p05v017",
   "position": {
     "x": 340,
@@ -28,6 +28,7 @@
               },
               "queryRef": "cancelamentos.area_responsavel",
               "nativeQueryRef": "area_responsavel",
+              "active": true,
               "displayName": "área"
             },
             {
@@ -43,6 +44,7 @@
               },
               "queryRef": "cancelamentos.regional",
               "nativeQueryRef": "regional",
+              "active": false,
               "displayName": "regional"
             }
           ]
@@ -131,20 +133,6 @@
               "expr": {
                 "Literal": {
                   "Value": "4D"
-                }
-              }
-            },
-            "gridVerticalEnabled": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            },
-            "autoSizeColumnWidth": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
                 }
               }
             }

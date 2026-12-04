@@ -163,13 +163,11 @@ table _Medidas
 		lineageTag: bb8ba2be-5813-418d-a9b3-be74099e23ae
 
 	column Coluna
-		dataType: int64
-		isNameInferred
 		isHidden
 		formatString: 0
 		lineageTag: 28a4cb0c-af5e-491f-ab84-56b433465161
 		summarizeBy: none
-		isDataTypeInferred
+		isNameInferred
 		sourceColumn: [Coluna]
 
 		annotation SummarizationSetBy = Automatic
@@ -177,3 +175,4 @@ table _Medidas
 	partition _Medidas = calculated
 		mode: import
 		source = ROW ( "Coluna", 0 )
+

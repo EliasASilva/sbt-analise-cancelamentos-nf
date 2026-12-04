@@ -1,4 +1,4 @@
-expression Pasta = "C:\Users\eliassilva\OneDrive - Grupo Silvio Santos\Área de Trabalho\Projetos\projeto_cancelamentos - Anonimo\dados\ouro\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+expression Pasta = "C:\Users\Elias\OneDrive\Desktop\Projetos\sbt-analise-cancelamentos-nf\dados\ouro\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
 	lineageTag: a06b20b9-cebf-4b9b-b7c2-e64bf77cf193
 
 	annotation PBI_ResultType = Text

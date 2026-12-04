@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "p06v020",
   "position": {
     "x": 48,
@@ -13,6 +13,26 @@
     "visualType": "pivotTable",
     "query": {
       "queryState": {
+        "Columns": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "cancelamentos"
+                    }
+                  },
+                  "Property": "area_responsavel"
+                }
+              },
+              "queryRef": "cancelamentos.area_responsavel",
+              "nativeQueryRef": "area_responsavel",
+              "active": true,
+              "displayName": "área"
+            }
+          ]
+        },
         "Rows": {
           "projections": [
             {
@@ -28,6 +48,7 @@
               },
               "queryRef": "dicionario.macro_categoria",
               "nativeQueryRef": "macro_categoria",
+              "active": true,
               "displayName": "grupo de motivo"
             }
           ]
@@ -48,25 +69,6 @@
               "queryRef": "_Medidas.Valor Cancelado",
               "nativeQueryRef": "Valor Cancelado",
               "displayName": "valor cancelado"
-            }
-          ]
-        },
-        "Columns": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "cancelamentos"
-                    }
-                  },
-                  "Property": "area_responsavel"
-                }
-              },
-              "queryRef": "cancelamentos.area_responsavel",
-              "nativeQueryRef": "area_responsavel",
-              "displayName": "área"
             }
           ]
         }
@@ -105,20 +107,6 @@
               "expr": {
                 "Literal": {
                   "Value": "1D"
-                }
-              }
-            },
-            "gridVerticalEnabled": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            },
-            "autoSizeColumnWidth": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
                 }
               }
             }

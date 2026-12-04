@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "p07v017",
   "position": {
     "x": 340,
@@ -28,26 +28,8 @@
               },
               "queryRef": "Calendario.Mes Ano",
               "nativeQueryRef": "Mes Ano",
+              "active": true,
               "displayName": "mês"
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Medidas"
-                    }
-                  },
-                  "Property": "Qtd Notas"
-                }
-              },
-              "queryRef": "_Medidas.Qtd Notas",
-              "nativeQueryRef": "Qtd Notas",
-              "displayName": "notas"
             }
           ]
         },
@@ -69,37 +51,29 @@
               "displayName": "grupo de motivo"
             }
           ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Qtd Notas"
+                }
+              },
+              "queryRef": "_Medidas.Qtd Notas",
+              "nativeQueryRef": "Qtd Notas",
+              "displayName": "notas"
+            }
+          ]
         }
       }
     },
     "objects": {
-      "dataLabels": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "9D"
-                }
-              }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'''Kumbh Sans'', Calibri, sans-serif'"
-                }
-              }
-            }
-          }
-        }
-      ],
       "legend": [
         {
           "properties": {

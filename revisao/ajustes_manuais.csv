@@ -1,5 +1,23 @@
-﻿# Ajustes manuais de categoria. Linhas que começam com # são ignoradas.
-# Use quando o classificador errar: informe a nota (transacao + emp_faturamento) e o código certo do dicionário.
-# Exemplo (sem o #):
+﻿# Ajustes manuais de categoria. Linhas que começam com # são ignoradas.;;;
+# Use quando o classificador errar: informe a nota (transacao + emp_faturamento) e o código certo do dicionário.;;;
+# Exemplo (sem o #):;;;
 # 2601840060;053;SIS-2;caracteres - conferido pelo analista
 transacao;emp_faturamento;cod_categoria;observacao
+2603113722;054;PRA-3;A observação do ML está correta
+2603264351;054;PRA-3;A observação do ML está correta
+2603302144;054;PRA-3;A observação do ML está correta
+2603371626;054;PRA-3;A observação do ML está correta
+2603499002;054;PRA-3;A observação do ML está correta
+2603541224;054;PRA-3;A observação do ML está correta
+2603700118;054;PRA-3;A observação do ML está correta
+2603707881;054;PRA-3;A observação do ML está correta
+2603919289;054;PRA-3;A observação do ML está correta
+2603991936;054;PRA-3;A observação do ML está correta
+9842;050;SIS-2;A observação do ML está correta
+7390;050;SIS-2;A observação do ML está correta
+2610380217;054;VAL-2;A observação do ML está correta
+2605315036;054;VAL-2;revisado na planilha
+2610483900;054;VAL-2;revisado na planilha
+2601123802;053;IBP-1;revisado na planilha
+2609594575;054;DEC-2;revisado na planilha
+2609787456;054;DEC-2;revisado na planilha
