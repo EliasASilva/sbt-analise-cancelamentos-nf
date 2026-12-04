@@ -47,15 +47,13 @@ def novo_modelo() -> Pipeline:
 
 
 def aplicar_regras_negocio(proba: np.ndarray, classes: np.ndarray, df: pd.DataFrame) -> np.ndarray:
-    """O modelo segue as mesmas regras de negócio do classificador:
-    - responsabilidade do Faturamento nunca é Falha de Ibope;
-    - produto que não é veiculação nunca é Falha de Ibope nem Veiculação não realizada."""
+    """O modelo segue a mesma regra de negócio do classificador:
+    produto que não é veiculação nunca é Falha de Ibope nem Veiculação não realizada."""
     proba = proba.copy()
     cls = list(classes)
-    fat = df["area_responsavel"].eq("Faturamento").values
     nat = df["natureza"].fillna("").str.strip().str.upper().str.startswith(NAO_VEICULACAO).values
     if "IBP-1" in cls:
-        proba[fat | nat, cls.index("IBP-1")] = 0
+        proba[nat, cls.index("IBP-1")] = 0
     if "EXI-2" in cls:
         proba[nat, cls.index("EXI-2")] = 0
     soma = proba.sum(axis=1, keepdims=True)
@@ -137,8 +135,8 @@ def executar_modelo(base: pd.DataFrame, pasta: Path) -> tuple[list[str], pd.Data
     rel = [
         "MODELO DE MACHINE LEARNING - CLASSIFICAÇÃO DOS MOTIVOS",
         "Técnica: TF-IDF (palavras e trechos de 3 a 5 letras) + regressão logística",
-        "Entrada: motivo, produto (natureza) e área responsável; as previsões seguem as regras de negócio",
-        "(Faturamento nunca é Falha de Ibope; produto que não é veiculação nunca é Ibope nem Veiculação não realizada)",
+        "Entrada: motivo, produto (natureza) e área responsável; as previsões seguem a regra de negócio",
+        "(produto que não é veiculação nunca é Falha de Ibope nem Veiculação não realizada)",
         f"Notas usadas no treino: {treino.sum()} de {len(base)} "
         f"({rotulado.sum() - treino.sum()} em categorias com menos de {MIN_EXEMPLOS} exemplos ficaram de fora; "
         f"{(~rotulado).sum()} em Revisar)",

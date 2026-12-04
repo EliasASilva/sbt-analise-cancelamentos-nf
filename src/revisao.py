@@ -24,7 +24,7 @@ from openpyxl.worksheet.datavalidation import DataValidation
 from classificador import TAXONOMIA
 
 COLUNAS = ["tipo", "transacao", "emp_faturamento", "data_cancelamento", "area_responsavel", "natureza",
-           "vlr_liquido", "motivo_resumido", "categoria_atual", "sugestao_modelo", "confianca_modelo",
+           "vlr_liquido", "motivo_resumido", "alerta", "categoria_atual", "sugestao_modelo", "confianca_modelo",
            "categoria_correta", "observacao"]
 
 
@@ -82,6 +82,10 @@ def gerar_planilha(base: pd.DataFrame, sugestoes: pd.DataFrame | None, xlsx: Pat
     df = base.loc[sel, ["transacao", "emp_faturamento", "data_cancelamento", "area_responsavel", "natureza",
                         "vlr_liquido", "motivo_resumido", "cod_categoria"]].copy()
     df.insert(0, "tipo", tipo[sel])
+    ibope = df["motivo_resumido"].fillna("").str.contains(r"ibope", case=False)
+    df["alerta"] = ""
+    df.loc[ibope & df["area_responsavel"].eq("Faturamento"),
+           "alerta"] = "Possível erro de lançamento: motivo de falha de Ibope com código de cancelamento do Faturamento"
     df["categoria_atual"] = df.pop("cod_categoria").map(_rotulo)
     if sugestoes is not None:
         df["sugestao_modelo"] = sugestoes.loc[df.index, "cod_categoria_ml"].map(_rotulo)
@@ -120,7 +124,7 @@ def _formatar_aba(ws, n: int) -> None:
     fonte, cab = Font(name="Arial", size=10), Font(name="Arial", size=10, bold=True, color="FFFFFF")
     azul, amarelo = PatternFill("solid", fgColor="1F3864"), PatternFill("solid", fgColor="FFF2CC")
     larguras = {"transacao": 13, "emp_faturamento": 9, "data_cancelamento": 12,
-                "area_responsavel": 20, "natureza": 10, "vlr_liquido": 15, "motivo_resumido": 70,
+                "area_responsavel": 20, "natureza": 10, "vlr_liquido": 15, "motivo_resumido": 70, "alerta": 40,
                 "categoria_atual": 40, "sugestao_modelo": 40, "confianca_modelo": 11,
                 "categoria_correta": 45, "observacao": 30}
     for i, nome in enumerate(cols, 1):
@@ -131,7 +135,9 @@ def _formatar_aba(ws, n: int) -> None:
         for linha in range(2, n + 2):
             c = ws.cell(linha, i)
             c.font = fonte
-            c.alignment = Alignment(vertical="top", wrap_text=nome == "motivo_resumido")
+            c.alignment = Alignment(vertical="top", wrap_text=nome in ("motivo_resumido", "alerta"))
+            if nome == "alerta" and c.value:
+                c.font = Font(name="Arial", size=10, bold=True, color="C00000")
             if nome == "vlr_liquido":
                 c.number_format = '"R$" #,##0.00'
             elif nome == "confianca_modelo":

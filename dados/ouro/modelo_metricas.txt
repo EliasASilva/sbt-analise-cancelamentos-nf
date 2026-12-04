@@ -1,21 +1,21 @@
 MODELO DE MACHINE LEARNING - CLASSIFICAÇÃO DOS MOTIVOS
 Técnica: TF-IDF (palavras e trechos de 3 a 5 letras) + regressão logística
-Entrada: motivo, produto (natureza) e área responsável; as previsões seguem as regras de negócio
-(Faturamento nunca é Falha de Ibope; produto que não é veiculação nunca é Ibope nem Veiculação não realizada)
-Notas usadas no treino: 1248 de 1250 (2 em categorias com menos de 3 exemplos ficaram de fora; 0 em Revisar)
+Entrada: motivo, produto (natureza) e área responsável; as previsões seguem a regra de negócio
+(produto que não é veiculação nunca é Falha de Ibope nem Veiculação não realizada)
+Notas usadas no treino: 1247 de 1250 (3 em categorias com menos de 3 exemplos ficaram de fora; 0 em Revisar)
 Categorias aprendidas: 29
 
 DESEMPENHO EM TEXTOS NUNCA VISTOS (validação cruzada em 5 partes, agrupada por texto)
-  Acerto geral:            75.7%
-  F1 médio por categoria:  65.8%   (cada categoria com o mesmo peso)
-  F1 ponderado:            73.5%
+  Acerto geral:            76.5%
+  F1 médio por categoria:  68.0%   (cada categoria com o mesmo peso)
+  F1 ponderado:            74.1%
   Referência (chutar sempre a categoria mais comum): 10.3%
 
 ATENÇÃO: as respostas certas vêm das regras e dos ajustes manuais. O acerto mede o quanto o
 modelo reproduz essa classificação a partir do texto, não se a classificação está correta.
 
-Quando a confiança é >= 60% (44.5% das notas), o acerto sobe para 97.1%
-Notas em que o modelo discorda das regras com confiança alta: 16  (ver modelo_previsoes.csv)
+Quando a confiança é >= 60% (45.6% das notas), o acerto sobe para 96.8%
+Notas em que o modelo discorda das regras com confiança alta: 18  (ver modelo_previsoes.csv)
   -> são as primeiras a conferir: ou a regra errou, ou o texto é ambíguo.
 
 Categorias com recall 0 costumam ter um único texto repetido em todas as notas: como textos
@@ -25,36 +25,36 @@ Sugestões para notas em Revisar: 0
 DESEMPENHO POR CATEGORIA (validação cruzada)
               precision    recall  f1-score   support
 
-       DAD-1       0.93      0.91      0.92        43
-       DAD-2       0.94      0.90      0.92        49
+       DAD-1       0.83      0.81      0.82        43
+       DAD-2       0.87      0.92      0.89        49
        DAD-3       1.00      0.40      0.57        10
        DAD-4       1.00      0.40      0.57         5
        DAD-5       1.00      1.00      1.00         4
        DAD-6       0.75      0.75      0.75        24
-       DAD-7       0.53      0.62      0.57        16
-       DAD-8       0.00      0.00      0.00        10
+       DAD-7       0.56      0.56      0.56        16
+       DAD-8       0.50      0.20      0.29        10
        DEC-1       0.00      0.00      0.00        13
        DEC-2       1.00      0.94      0.97        16
-       DUP-1       0.86      0.94      0.90        47
-       EXI-1       0.57      0.44      0.50         9
-       EXI-2       0.88      0.54      0.67        13
-       IBP-1       1.00      0.98      0.99       100
-       NEG-1       0.74      0.81      0.77        73
+       DUP-1       0.90      0.94      0.92        47
+       EXI-1       0.80      0.44      0.57         9
+       EXI-2       0.91      0.77      0.83        13
+       IBP-1       0.98      0.98      0.98       100
+       NEG-1       0.78      0.93      0.85        73
        PRA-1       0.81      0.70      0.75        30
-       PRA-2       0.39      0.95      0.55        43
-       PRA-3       0.78      0.76      0.77        68
-       QTD-1       0.69      0.29      0.41        31
-       SIS-1       0.97      0.89      0.93       112
-       SIS-2       0.82      0.91      0.86        82
+       PRA-2       0.51      0.84      0.63        43
+       PRA-3       0.72      0.65      0.68        68
+       QTD-1       0.67      0.39      0.49        31
+       SIS-1       0.98      0.88      0.92       112
+       SIS-2       0.83      0.93      0.87        82
        SIS-3       0.48      0.88      0.62        66
        SIS-4       1.00      0.50      0.67        14
        SIS-5       0.00      0.00      0.00        63
-       VAL-1       0.78      0.68      0.73       123
-       VAL-2       0.71      0.86      0.77       128
+       VAL-1       0.72      0.84      0.77       123
+       VAL-2       0.71      0.77      0.74       128
        VAL-3       1.00      0.17      0.29         6
-       VAL-4       0.92      0.80      0.86        15
-       VAL-5       0.79      0.77      0.78        35
+       VAL-4       1.00      0.87      0.93        15
+       VAL-5       0.72      0.82      0.77        34
 
-    accuracy                           0.76      1248
-   macro avg       0.74      0.65      0.66      1248
-weighted avg       0.74      0.76      0.74      1248
+    accuracy                           0.77      1247
+   macro avg       0.76      0.66      0.68      1247
+weighted avg       0.74      0.77      0.74      1247

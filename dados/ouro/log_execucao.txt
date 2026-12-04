@@ -1,17 +1,16 @@
-Execução em 03/12/2026 21:40
+Execução em 04/12/2026 09:33
 
 === PRATA (limpeza) ===
 2026_01a11_cancelamentos.xlsx: 1340 lidas, 90 duplicadas removidas, 1250 finais
 
 === OURO (consolidação e categorização) ===
-5 decisões da planilha de revisão salvas em ajustes_manuais.csv.
 
 === MODELO (machine learning) ===
-Acerto em textos nunca vistos: 75.7% (F1 médio por categoria: 65.8%)
-Com confiança >= 60% (44% das notas): acerto de 97.1%
-Notas em que o modelo discorda das regras com confiança alta: 16
+Acerto em textos nunca vistos: 76.5% (F1 médio por categoria: 68.0%)
+Com confiança >= 60% (46% das notas): acerto de 96.8%
+Notas em que o modelo discorda das regras com confiança alta: 18
 
-Planilha revisao/revisar.xlsx: aba 'revisar' com 0 notas (obrigatório) e aba 'divergencias' com 16 notas (opcional).
+Planilha revisao/revisar.xlsx: aba 'revisar' com 0 notas (obrigatório) e aba 'divergencias' com 18 notas (opcional).
 
 === RESUMO POR MÊS ===
 2026-01:  186 notas | R$    18.078.765,78 | 0 para revisar
